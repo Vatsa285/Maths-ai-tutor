@@ -1,0 +1,57 @@
+{
+  "reference": {
+    "topic": "Algebraic identities",
+    "answer_type": "numeric",
+    "answers": [
+      "2"
+    ],
+    "steps": [
+      {
+        "text": "Expand the product of two equal brackets."
+      },
+      {
+        "text": "x^2 + 4x + 4 = x^2 + 12"
+      },
+      {
+        "text": "4x = 8"
+      },
+      {
+        "text": "x = 2"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "(x+2)^2",
+      "rhs": "x^2+12"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incorrect",
+    "first_error_step": 2,
+    "error_class": "misconception",
+    "error_type": "concept_misconception",
+    "correct_step_text": "x^2 + 4x + 4",
+    "belief_hypothesis": "Did you square each term on its own?",
+    "sound_steps": [
+      1
+    ],
+    "followthrough_steps": [
+      3,
+      4
+    ],
+    "final_answer_correct": false,
+    "prerequisite_concept": "Algebraic identities"
+  },
+  "twin": {
+    "problem": "Solve (x + 3)² = x² + 33.",
+    "answers": [
+      "4"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "(x+3)^2",
+      "rhs": "x^2+33"
+    }
+  },
+  "accepted_fragment": null
+}

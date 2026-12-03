@@ -1,0 +1,46 @@
+{
+  "reference": {
+    "topic": "A fresh start",
+    "answer_type": "numeric",
+    "answers": [
+      "7"
+    ],
+    "steps": [
+      {
+        "text": "6x = 42"
+      },
+      {
+        "text": "x = 7"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "6*x-8",
+      "rhs": "34"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incomplete",
+    "first_error_step": null,
+    "error_class": null,
+    "error_type": null,
+    "correct_step_text": null,
+    "belief_hypothesis": null,
+    "sound_steps": [],
+    "followthrough_steps": [],
+    "final_answer_correct": false,
+    "prerequisite_concept": "A fresh start"
+  },
+  "twin": {
+    "problem": "Solve 3x − 6 = 21.",
+    "answers": [
+      "9"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "3*x-6",
+      "rhs": "21"
+    }
+  },
+  "accepted_fragment": null
+}

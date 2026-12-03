@@ -1,0 +1,49 @@
+{
+  "reference": {
+    "topic": "An unfinished proof of work",
+    "answer_type": "roots",
+    "answers": [
+      "2",
+      "3"
+    ],
+    "steps": [
+      {
+        "text": "Set each factor equal to zero."
+      },
+      {
+        "text": "x = 2 or 3"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "x^2-5*x+6"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incomplete",
+    "first_error_step": null,
+    "error_class": null,
+    "error_type": null,
+    "correct_step_text": null,
+    "belief_hypothesis": null,
+    "sound_steps": [
+      1,
+      2
+    ],
+    "followthrough_steps": [],
+    "final_answer_correct": false,
+    "prerequisite_concept": "An unfinished proof of work"
+  },
+  "twin": {
+    "problem": "Find the roots of x² − 9x + 20 = 0.",
+    "answers": [
+      "4",
+      "5"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "x^2-9*x+20"
+    }
+  },
+  "accepted_fragment": null
+}

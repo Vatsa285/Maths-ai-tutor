@@ -1,0 +1,53 @@
+{
+  "reference": {
+    "topic": "A Hindi notebook",
+    "answer_type": "numeric",
+    "answers": [
+      "5"
+    ],
+    "steps": [
+      {
+        "text": "दोनों तरफ से तीन घटाओ।"
+      },
+      {
+        "text": "4x = 20"
+      },
+      {
+        "text": "x = 5"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "4*x+3",
+      "rhs": "23"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incorrect",
+    "first_error_step": 2,
+    "error_class": "slip",
+    "error_type": "sign",
+    "correct_step_text": "4x = 23 - 3",
+    "belief_hypothesis": "क्या तुमने पद को दूसरी तरफ ले जाते समय उसका चिह्न वही रखा?",
+    "sound_steps": [
+      1
+    ],
+    "followthrough_steps": [
+      3
+    ],
+    "final_answer_correct": false,
+    "prerequisite_concept": "A Hindi notebook"
+  },
+  "twin": {
+    "problem": "हल करो: 6x + 4 = 40",
+    "answers": [
+      "6"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "6*x+4",
+      "rhs": "40"
+    }
+  },
+  "accepted_fragment": null
+}

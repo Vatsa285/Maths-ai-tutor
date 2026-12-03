@@ -1,0 +1,18 @@
+{
+  "title": "Checking a method",
+  "question": "Solve 3x − 5 = 16.",
+  "steps": [
+    "3x - 5 = 16",
+    "3x = 16 - 5",
+    "x = 7"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 2,
+  "error_type": "sign",
+  "error_class": "slip",
+  "verdict": "incorrect",
+  "answers": [
+    "7"
+  ]
+}

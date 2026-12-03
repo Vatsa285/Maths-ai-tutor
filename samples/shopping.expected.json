@@ -1,0 +1,12 @@
+{
+  "title": "A shopping list",
+  "question": "Tomatoes, rice, tea",
+  "steps": [],
+  "maths": false,
+  "legible": true,
+  "first_error_step": null,
+  "error_type": null,
+  "error_class": null,
+  "verdict": "incomplete",
+  "answers": []
+}

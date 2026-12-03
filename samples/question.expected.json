@@ -1,0 +1,14 @@
+{
+  "title": "A fresh start",
+  "question": "Solve 6x − 8 = 34.",
+  "steps": [],
+  "maths": true,
+  "legible": true,
+  "first_error_step": null,
+  "error_type": null,
+  "error_class": null,
+  "verdict": "incomplete",
+  "answers": [
+    "7"
+  ]
+}

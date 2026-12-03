@@ -1,0 +1,19 @@
+{
+  "title": "Arithmetic progressions",
+  "question": "Find the sum of the first 10 terms of 3, 7, 11, …",
+  "steps": [
+    "a = 3, d = 4",
+    "S = 10/2 (6 + 9 × 4)",
+    "6 + 36 = 40",
+    "S = 200"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 3,
+  "error_type": "arithmetic",
+  "error_class": "slip",
+  "verdict": "incorrect",
+  "answers": [
+    "210"
+  ]
+}

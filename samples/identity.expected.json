@@ -1,0 +1,18 @@
+{
+  "title": "Trigonometry",
+  "question": "For an acute angle t, sin(t) = 3/5. Find cos(t).",
+  "steps": [
+    "sin(t) = 3/5",
+    "cos(t) = 1 - sin(t)",
+    "cos(t) = 2/5"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 2,
+  "error_type": "formula_misuse",
+  "error_class": "misconception",
+  "verdict": "incorrect",
+  "answers": [
+    "4/5"
+  ]
+}

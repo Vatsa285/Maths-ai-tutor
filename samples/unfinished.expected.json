@@ -1,0 +1,18 @@
+{
+  "title": "An unfinished proof of work",
+  "question": "Find the roots of x² − 5x + 6 = 0.",
+  "steps": [
+    "x^2 - 5x + 6 = 0",
+    "(x - 2)(x - 3) = 0"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": null,
+  "error_type": null,
+  "error_class": null,
+  "verdict": "incomplete",
+  "answers": [
+    "2",
+    "3"
+  ]
+}

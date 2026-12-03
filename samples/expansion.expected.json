@@ -1,0 +1,19 @@
+{
+  "title": "Algebraic identities",
+  "question": "Solve (x + 2)² = x² + 12.",
+  "steps": [
+    "(x + 2)^2 = x^2 + 12",
+    "x^2 + 4 = x^2 + 12",
+    "4 = 12",
+    "No solution"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 2,
+  "error_type": "concept_misconception",
+  "error_class": "misconception",
+  "verdict": "incorrect",
+  "answers": [
+    "2"
+  ]
+}

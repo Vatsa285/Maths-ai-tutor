@@ -1,0 +1,20 @@
+{
+  "title": "Quadratic formula",
+  "question": "Solve 2x² − 7x + 3 = 0 by the quadratic formula.",
+  "steps": [
+    "a = 2, b = -7, c = 3",
+    "D = 49 - 24 = 25",
+    "x = (-7 ± 5)/4",
+    "x = -1/2 or -3"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 3,
+  "error_type": "sign",
+  "error_class": "slip",
+  "verdict": "incorrect",
+  "answers": [
+    "3",
+    "1/2"
+  ]
+}

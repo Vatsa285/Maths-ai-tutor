@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "topic": "Linear equations",
+    "answer_type": "numeric",
+    "answers": [
+      "4"
+    ],
+    "steps": [
+      {
+        "text": "5x = 20"
+      },
+      {
+        "text": "x = 4"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "5*x+8",
+      "rhs": "28"
+    }
+  },
+  "diagnosis": {
+    "verdict": "correct",
+    "first_error_step": null,
+    "error_class": null,
+    "error_type": null,
+    "correct_step_text": null,
+    "belief_hypothesis": null,
+    "sound_steps": [
+      1,
+      2,
+      3
+    ],
+    "followthrough_steps": [],
+    "final_answer_correct": true,
+    "prerequisite_concept": "Linear equations"
+  },
+  "twin": {
+    "problem": "Solve 7x + 2 = 37.",
+    "answers": [
+      "5"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "7*x+2",
+      "rhs": "37"
+    }
+  },
+  "accepted_fragment": null
+}

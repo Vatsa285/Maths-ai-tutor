@@ -1,0 +1,49 @@
+{
+  "reference": {
+    "topic": "Arithmetic progressions",
+    "answer_type": "numeric",
+    "answers": [
+      "210"
+    ],
+    "steps": [
+      {
+        "text": "Last term = 39"
+      },
+      {
+        "text": "Sum = 10*(3+39)/2 = 210"
+      }
+    ],
+    "check": {
+      "kind": "value",
+      "expr": "10*(6+9*4)/2"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incorrect",
+    "first_error_step": 3,
+    "error_class": "slip",
+    "error_type": "arithmetic",
+    "correct_step_text": "6 + 36 = 42",
+    "belief_hypothesis": "Did you stop after adding the tens?",
+    "sound_steps": [
+      1,
+      2
+    ],
+    "followthrough_steps": [
+      4
+    ],
+    "final_answer_correct": false,
+    "prerequisite_concept": "Arithmetic progressions"
+  },
+  "twin": {
+    "problem": "Find the sum of the first six terms of 2, 5, 8, …",
+    "answers": [
+      "57"
+    ],
+    "check": {
+      "kind": "value",
+      "expr": "6*(4+5*3)/2"
+    }
+  },
+  "accepted_fragment": null
+}

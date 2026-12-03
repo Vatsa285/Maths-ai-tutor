@@ -1,0 +1,51 @@
+{
+  "reference": {
+    "topic": "Checking a method",
+    "answer_type": "numeric",
+    "answers": [
+      "7"
+    ],
+    "steps": [
+      {
+        "text": "Add five on both sides."
+      },
+      {
+        "text": "3x = 21"
+      },
+      {
+        "text": "x = 7"
+      }
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "3*x-5",
+      "rhs": "16"
+    }
+  },
+  "diagnosis": {
+    "verdict": "incorrect",
+    "first_error_step": 2,
+    "error_class": "slip",
+    "error_type": "sign",
+    "correct_step_text": "3x = 16 + 5",
+    "belief_hypothesis": "Did the subtracted term keep its sign when you moved it?",
+    "sound_steps": [
+      1
+    ],
+    "followthrough_steps": [],
+    "final_answer_correct": true,
+    "prerequisite_concept": "Checking a method"
+  },
+  "twin": {
+    "problem": "Solve 4x − 3 = 33.",
+    "answers": [
+      "9"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "4*x-3",
+      "rhs": "33"
+    }
+  },
+  "accepted_fragment": null
+}

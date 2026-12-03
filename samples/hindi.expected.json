@@ -1,0 +1,18 @@
+{
+  "title": "A Hindi notebook",
+  "question": "हल करो: 4x + 3 = 23",
+  "steps": [
+    "4x + 3 = 23",
+    "4x = 23 + 3",
+    "x = 6.5"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": 2,
+  "error_type": "sign",
+  "error_class": "slip",
+  "verdict": "incorrect",
+  "answers": [
+    "5"
+  ]
+}

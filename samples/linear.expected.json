@@ -1,0 +1,18 @@
+{
+  "title": "Linear equations",
+  "question": "Solve 5x + 8 = 28.",
+  "steps": [
+    "5x + 8 = 28",
+    "5x = 20",
+    "x = 4"
+  ],
+  "maths": true,
+  "legible": true,
+  "first_error_step": null,
+  "error_type": null,
+  "error_class": null,
+  "verdict": "correct",
+  "answers": [
+    "4"
+  ]
+}
