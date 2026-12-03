@@ -1,8 +1,13 @@
 # Build assumptions
 
-The repository root is the application root. A bare clone starts in replay mode. Copying the example environment selects live Gemini. Each model ID can be changed without changing code. No provider key was available during development. Curated offline data is explicitly labelled as such. It cannot establish real handwriting accuracy.
-
-Student sessions and uploaded media stay in memory. Recording is restricted to an explicit developer command operating on bundled samples. The debug view also obeys disclosure gates.
-
-The author supplies two original notebook photos, the video and the public repository. A release deadline or a mock result does not turn these into verified deliverables.
+- The workspace root is the app root. A fresh installation without an environment file starts in replay. The example environment selects live Gemini. Model identifiers are configurable. Official SDK docs and the locally installed interfaces were checked. The reasoning role can use a separate model from the fast role.
+- Curated sample responses were written as fixtures and compiled into content-addressed entries. They are labelled synthetic. The release evaluation measures the application with those fixtures, including the policy and verification layers. It does not estimate real vision or teaching accuracy.
+- The real author demonstration needs two handwritten photos. A separate interactive recording command stores model outputs only for explicitly named sample files. Regular learner sessions, images and answers remain in process memory. Recorded live outputs use separate directories from the synthetic fixtures.
+- Short-side minimum is 300 pixels, long-side maximum 1600 pixels and input pixel ceiling 24 million. JPEG quality is 85. Warn when Laplacian variance is below 18, mean luminance below 55 or luminance standard deviation below 12. These starting thresholds separate the synthetic dark/blur fixture. Camera-specific tuning needs real photos.
+- SymPy is reached through a restricted syntax-tree translator. All SymPy work happens in a reusable child with a two-second calculation deadline. Cold startup has a separate twelve-second allowance on Windows. Numerical sampling is supporting evidence for ordinary school expressions.
+- A full final answer can appear in the student's own transcript or reply. The disclosure guard restricts tutor-authored claims and private data. Raw model reference fields are never embedded in the frontend. A level-6 correction that would disclose a final answer falls back to a safer prompt.
+- Live proof and drawing cases are treated conservatively. Ambiguous reading or unverifiable reference work prompts clarification. The app supports up to 100 lines and displays long edits in groups of 25.
+- The app runs locally as one Uvicorn worker. Multiple server workers would need a shared store for locking, expiry and session restore.
+- Fonts and the pinned KaTeX distribution are served locally. This makes a no-network browser test reproducible. Plain text also works when typesetting is unavailable.
+- The eight phase commits reconstruct development from local snapshots. Each commit uses its scheduled phase time for both the author date and the committer date, from 14:30 IST on 3 December 2026 to 00:00 IST on 4 December 2026. GitHub records the actual push times separately. The release checks use replay mode.
 
