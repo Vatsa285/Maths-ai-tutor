@@ -1,5 +1,24 @@
 {
-  "hints": {"en":{"belief":"Did you square each term separately when you opened the bracket?","number":"Try one for x. If you multiply the two brackets and then try your expanded line, do the totals agree?","analogue":"Picture a square garden of side $y+5$. Its four areas are $y²$, $5y$, $5y$ and $25$. Which pieces did your own expansion count?","blank":"Your first and last terms are in place. In $x² + □ + 4$, what belongs in the blank?"},"hi":{"belief":"क्या तुमने कोष्ठक खोलते समय दोनों पदों का वर्ग अलग-अलग किया?","number":"x की जगह एक रखकर दोनों रूप जाँचो। क्या दोनों बराबर हैं?","analogue":"एक वर्ग की भुजा $y+5$ है। चार हिस्सों के क्षेत्रफल $y²$, $5y$, $5y$ और $25$ हैं। अपनी लाइन में कौन से हिस्से गिने?","blank":"पहला और आखिरी पद लिखे हैं। $x² + □ + 4$ में खाली जगह में क्या आएगा?"},"hinglish":{"belief":"Kya bracket kholte waqt tumne har term ko alag square kiya?","number":"x ki jagah one rakho aur dono forms check karo. Kya dono match karte hain?","analogue":"Ek square garden ki side $y+5$ hai. Chaar areas hain $y²$, $5y$, $5y$ aur $25$. Apni line mein kaun se pieces gine?","blank":"Pehla aur aakhri term likha hai. $x² + □ + 4$ mein blank kaunsa term hoga?"}},
+  "hints": {
+    "en": {
+      "belief": "Did you square each term separately when you opened the bracket?",
+      "number": "Try one for x. If you multiply the two brackets and then try your expanded line, do the totals agree?",
+      "analogue": "Picture a square garden of side $y+5$. Its four areas are $y²$, $5y$, $5y$ and $25$. Which pieces did your own expansion count?",
+      "blank": "Your first and last terms are in place. In $x² + □ + 4$, what belongs in the blank?"
+    },
+    "hi": {
+      "belief": "क्या तुमने कोष्ठक खोलते समय दोनों पदों का वर्ग अलग-अलग किया?",
+      "number": "x की जगह एक रखकर दोनों रूप जाँचो। क्या दोनों बराबर हैं?",
+      "analogue": "एक वर्ग की भुजा $y+5$ है। चार हिस्सों के क्षेत्रफल $y²$, $5y$, $5y$ और $25$ हैं। अपनी लाइन में कौन से हिस्से गिने?",
+      "blank": "पहला और आखिरी पद लिखे हैं। $x² + □ + 4$ में खाली जगह में क्या आएगा?"
+    },
+    "hinglish": {
+      "belief": "Kya bracket kholte waqt tumne har term ko alag square kiya?",
+      "number": "x ki jagah one rakho aur dono forms check karo. Kya dono match karte hain?",
+      "analogue": "Ek square garden ki side $y+5$ hai. Chaar areas hain $y²$, $5y$, $5y$ aur $25$. Apni line mein kaun se pieces gine?",
+      "blank": "Pehla aur aakhri term likha hai. $x² + □ + 4$ mein blank kaunsa term hoga?"
+    }
+  },
   "reference": {
     "topic": "Algebraic identities",
     "answer_type": "numeric",
@@ -53,6 +72,5 @@
       "lhs": "(x+3)^2",
       "rhs": "x^2+33"
     }
-  },
-  "accepted_fragment": null
+  }
 }

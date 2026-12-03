@@ -46,6 +46,5 @@
       "lhs": "4*x-3",
       "rhs": "33"
     }
-  },
-  "accepted_fragment": null
+  }
 }

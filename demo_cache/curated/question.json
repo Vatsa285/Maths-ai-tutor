@@ -41,6 +41,5 @@
       "lhs": "3*x-6",
       "rhs": "21"
     }
-  },
-  "accepted_fragment": null
+  }
 }

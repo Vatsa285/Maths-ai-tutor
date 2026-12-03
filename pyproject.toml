@@ -1,4 +1,5 @@
 [tool.pytest.ini_options]
+addopts = "-m 'not live'"
 pythonpath = ["."]
 asyncio_mode = "auto"
 markers = ["live: requires a configured server-side provider key"]

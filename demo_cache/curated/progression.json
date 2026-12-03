@@ -44,6 +44,5 @@
       "kind": "value",
       "expr": "6*(4+5*3)/2"
     }
-  },
-  "accepted_fragment": null
+  }
 }

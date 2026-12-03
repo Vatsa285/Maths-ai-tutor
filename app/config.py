@@ -1,15 +1,18 @@
 """Read server settings without putting any credentials into public state."""
+
 from pathlib import Path
 from typing import Literal
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, PrivateAttr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
 class Settings(BaseSettings):
+    _provider_problem: str = PrivateAttr("")
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
-    llm_provider: Literal["gemini","anthropic","openai"] = "gemini"
-    llm_mode: Literal["live","record","replay"] = "replay"
+    llm_provider: Literal["gemini", "anthropic", "openai"] = "gemini"
+    llm_mode: Literal["live", "record", "replay"] = "replay"
     gemini_api_key: SecretStr = SecretStr("")
     anthropic_api_key: SecretStr = SecretStr("")
     openai_api_key: SecretStr = SecretStr("")
@@ -34,11 +37,13 @@ class Settings(BaseSettings):
     @property
     def reason(self):
         if self.llm_mode != "replay":
+            if self._provider_problem:
+                return self._provider_problem
             if not self.key:
                 return "Add your provider key in the server .env file, or open a sample notebook."
             if not all([self.reason_model, self.vision_model, self.fast_model]):
                 return "Set the three model IDs in the server .env file, or open a sample notebook."
         return ""
 
-settings = Settings()
 
+settings = Settings()

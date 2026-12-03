@@ -1,5 +1,21 @@
 {
-  "hints": {"en":{"locate":"Your discriminant is in place. Which sign belongs in front of b in the numerator?","belief":"Did the numerator keep the original sign of the linear coefficient?","number":"Take a negative coefficient in a different equation. What happens when you negate it?","analogue":"In a different equation, take b as negative eleven. Negating a debt of eleven gives a credit of eleven. How does that apply to the sign in your numerator?","blank":"Keep your square root and denominator. What goes in □ in the numerator, before the ± sign?"},"hi":{"locate":"तुम्हारा विविक्तकर मिल गया है। अंश में b के आगे कौन सा चिह्न था?","blank":"अंश में ± से पहले □ में क्या आएगा?"},"hinglish":{"locate":"Discriminant mil gaya. Numerator mein b ke aage kaunsa sign tha?","blank":"Numerator mein ± ke pehle □ mein kya aayega?"}},
+  "hints": {
+    "en": {
+      "locate": "Your discriminant is in place. Which sign belongs in front of b in the numerator?",
+      "belief": "Did the numerator keep the original sign of the linear coefficient?",
+      "number": "Take a negative coefficient in a different equation. What happens when you negate it?",
+      "analogue": "In a different equation, take b as negative eleven. Negating a debt of eleven gives a credit of eleven. How does that apply to the sign in your numerator?",
+      "blank": "Keep your square root and denominator. What goes in □ in the numerator, before the ± sign?"
+    },
+    "hi": {
+      "locate": "तुम्हारा विविक्तकर मिल गया है। अंश में b के आगे कौन सा चिह्न था?",
+      "blank": "अंश में ± से पहले □ में क्या आएगा?"
+    },
+    "hinglish": {
+      "locate": "Discriminant mil gaya. Numerator mein b ke aage kaunsa sign tha?",
+      "blank": "Numerator mein ± ke pehle □ mein kya aayega?"
+    }
+  },
   "reference": {
     "topic": "Quadratic formula",
     "answer_type": "roots",
@@ -50,6 +66,5 @@
       "kind": "equation",
       "lhs": "x^2-9*x+14"
     }
-  },
-  "accepted_fragment": "+7"
+  }
 }

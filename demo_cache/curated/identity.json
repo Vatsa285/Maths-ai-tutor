@@ -43,6 +43,5 @@
       "kind": "value",
       "expr": "sqrt(1-(5/13)^2)"
     }
-  },
-  "accepted_fragment": null
+  }
 }

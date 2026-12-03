@@ -49,6 +49,5 @@
       "lhs": "3*(x+8)+x",
       "rhs": "108"
     }
-  },
-  "accepted_fragment": null
+  }
 }

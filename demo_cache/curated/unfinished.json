@@ -44,6 +44,5 @@
       "kind": "equation",
       "lhs": "x^2-9*x+20"
     }
-  },
-  "accepted_fragment": null
+  }
 }
