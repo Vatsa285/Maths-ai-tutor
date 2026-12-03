@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+markers = ["live: requires a configured server-side provider key"]
+
+[tool.ruff]
+line-length = 108
+target-version = "py311"
+extend-exclude = [".qa", ".tools"]
+

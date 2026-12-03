@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.tools/
+.qa/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+uploads/
+*.log
+.DS_Store
+node_modules/
+*.pyc
+*.tmp
+
