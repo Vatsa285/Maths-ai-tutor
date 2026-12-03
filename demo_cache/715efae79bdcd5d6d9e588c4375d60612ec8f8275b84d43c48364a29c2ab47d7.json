@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"A fresh start","answer_type":"numeric","answers":["7"],"steps":[{"text":"6x = 42","latex":null},{"text":"x = 7","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"6*x-8","rhs":"34","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}

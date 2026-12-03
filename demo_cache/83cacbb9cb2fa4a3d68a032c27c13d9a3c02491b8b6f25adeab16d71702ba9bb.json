@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Checking a method","answer_type":"numeric","answers":["7"],"steps":[{"text":"Add five on both sides.","latex":null},{"text":"3x = 21","latex":null},{"text":"x = 7","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"3*x-5","rhs":"16","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}

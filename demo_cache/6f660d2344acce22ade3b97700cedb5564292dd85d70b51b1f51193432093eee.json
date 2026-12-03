@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Arithmetic progressions","answer_type":"numeric","answers":["210"],"steps":[{"text":"Last term = 39","latex":null},{"text":"Sum = 10*(3+39)/2 = 210","latex":null}],"alt_methods":[],"check":{"kind":"value","lhs":"","rhs":"0","var":"x","expr":"10*(6+9*4)/2","eqs":[],"vars":[]},"verified":"unverified"}

@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Linear equations","answer_type":"numeric","answers":["4"],"steps":[{"text":"5x = 20","latex":null},{"text":"x = 4","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"5*x+8","rhs":"28","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}

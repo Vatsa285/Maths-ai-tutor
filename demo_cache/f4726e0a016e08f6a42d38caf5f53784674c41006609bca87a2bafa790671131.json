@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"An unfinished proof of work","answer_type":"roots","answers":["2","3"],"steps":[{"text":"Set each factor equal to zero.","latex":null},{"text":"x = 2 or 3","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"x^2-5*x+6","rhs":"0","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}

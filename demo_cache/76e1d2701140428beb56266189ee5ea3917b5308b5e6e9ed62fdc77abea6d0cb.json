@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Word problems","answer_type":"numeric","answers":["30"],"steps":[{"text":"Adult fare = x + 10","latex":null},{"text":"5x + 20 = 170","latex":null},{"text":"x = 30","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"2*(x+10)+3*x","rhs":"170","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}

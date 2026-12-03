@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Trigonometry","answer_type":"numeric","answers":["4/5"],"steps":[{"text":"cos(t)^2 = 1 - sin(t)^2","latex":null},{"text":"Use the positive square root: 4/5","latex":null}],"alt_methods":[],"check":{"kind":"value","lhs":"","rhs":"0","var":"x","expr":"sqrt(1-(3/5)^2)","eqs":[],"vars":[]},"verified":"unverified"}

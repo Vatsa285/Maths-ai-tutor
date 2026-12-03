@@ -1,0 +1,1 @@
+{"well_posed":true,"issues":[],"topic":"Quadratic formula","answer_type":"roots","answers":["3","1/2"],"steps":[{"text":"D = 25","latex":null},{"text":"x = (7 ± 5)/4","latex":null},{"text":"x = 3 or 1/2","latex":null}],"alt_methods":[],"check":{"kind":"equation","lhs":"2*x^2-7*x+3","rhs":"0","var":"x","expr":"","eqs":[],"vars":[]},"verified":"unverified"}
