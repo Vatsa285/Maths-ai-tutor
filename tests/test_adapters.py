@@ -5,7 +5,18 @@ import httpx
 import pytest
 from google.genai import types
 from app.llm import anthropic, gemini, openai
-from app.schemas import Wording
+from pydantic import ValidationError
+from app.schemas import ReadResult, Wording
+
+
+def test_gemini_notebook_schema_and_local_validation():
+    schema = gemini.generation_schema(ReadResult)
+    assert schema["properties"]["steps"]["items"] == {"$ref": "#/$defs/Step"}
+    assert schema["$defs"]["Step"]["properties"]["kind"]["enum"]
+    for constraint in ("maxItems", "maxLength", "minimum", "maximum"):
+        assert f'"{constraint}"' not in json.dumps(schema)
+    with pytest.raises(ValidationError):
+        ReadResult(is_maths=True, legible=True, steps=[{"id": 1, "text": "x", "confidence": 2}])
 
 
 @pytest.mark.parametrize("name", ["gemini", "openai", "anthropic"])

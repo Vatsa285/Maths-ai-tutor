@@ -34,6 +34,16 @@
     "final_answer_correct": false,
     "prerequisite_concept": "Trigonometry"
   },
+  "second_twin": {
+    "problem": "For acute t, sin(t) = 7/25. Find cos(t).",
+    "answers": [
+      "24/25"
+    ],
+    "check": {
+      "kind": "value",
+      "expr": "sqrt(1-(7/25)^2)"
+    }
+  },
   "twin": {
     "problem": "For acute t, sin(t) = 5/13. Find cos(t).",
     "answers": [

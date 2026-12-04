@@ -62,6 +62,17 @@
     "final_answer_correct": false,
     "prerequisite_concept": "Algebraic identities"
   },
+  "second_twin": {
+    "problem": "Solve (x + 4)² = x² + 40.",
+    "answers": [
+      "3"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "(x+4)^2",
+      "rhs": "x^2+40"
+    }
+  },
   "twin": {
     "problem": "Solve (x + 3)² = x² + 33.",
     "answers": [

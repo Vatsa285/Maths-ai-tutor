@@ -1,4 +1,4 @@
-# Explaining Kalam at Stage 2
+# Explaining AnkhaBodha at Stage 2
 
 **Why ask for the attempt?** The question tells me what answer to expect. The learner’s writing tells me which decision to revisit. A sign error in the numerator and a mistaken rule for squaring brackets call for different teaching.
 
@@ -18,7 +18,7 @@
 
 **How do the disclosure checks work?** The server creates a protected set for this session and level. It normalises scripts and notation, checks explicit answer contexts and maths spans, and may request a second wording judgment. A failed message gets a single regeneration and then a reviewed fallback. The public serializer separately omits private answer lists and the corrected line. Free prose can reveal an answer indirectly, so zero detected leaks in two scripted sessions has a limited meaning.
 
-**What happens when boxes are bad?** I require normalised coordinates with positive area, a plausible fraction of the page and plausible reading order on the correct image. I drop a dubious box and retain the text row. Green ticks, a red circle and dashed follow-through markings have text counterparts.
+**How does the red box follow the learner?** Each transcribed line keeps its original page and coordinates. The photo shows one red rectangle on the current mistake. After a demonstrated repair, the tutor rechecks the remaining work and moves the rectangle to the next independent error. If the line cannot be located reliably on the photo, its transcription still identifies the active line.
 
 **Why another question after the repair?** The learner can copy a correction without owning the reasoning. A twin changes the numbers and tests whether the same idea transfers. The server verifies its reference answer before displaying the question.
 
@@ -40,6 +40,6 @@
 | 5:15–6:30 | app/policy.py | Compare a partial fix, repeated confusion and a hint-button request. |
 | 6:30–7:45 | app/pipeline/turn.py and app/leak_guard.py | Trace one message through classification, guard and fallback. |
 | 7:45–8:30 | app/pipeline/twin.py and app/session.py | Explain mastery, idempotency and expiry. |
-| 8:30–9:15 | app/llm/base.py and app/llm/cache.py | Replay keys, provider retries, recording boundaries and call budget. |
+| 8:30–9:15 | app/llm/base.py and app/llm/cache.py | Replay keys, provider retries and recording boundaries. |
 | 9:15–10:00 | eval/report.md and tests/test_contract.py | Show actual outcomes and the full disclosure-gate test. |
 

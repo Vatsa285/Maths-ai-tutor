@@ -1,1 +1,1 @@
-"""Kalam helps a learner inspect their own notebook."""
+"""AnkhaBodha helps a learner inspect their own notebook."""

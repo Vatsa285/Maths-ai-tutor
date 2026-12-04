@@ -188,6 +188,43 @@ def _do(op, args):
         if isinstance(result, sp.FiniteSet):
             return sorted(str(v) for v in result)
         return None
+    if op == "line_roots":
+        line, var = args
+        line = normalize(line).replace("+/-", "±").replace("+-", "±")
+        lhs, _, rhs = line.partition("=")
+        alternatives = values(rhs)
+        if lhs.strip() == var and len(alternatives) > 1:
+            roots = [_parse(term, []) for term in alternatives]
+            if all(root.is_real and not root.free_symbols for root in roots):
+                return sorted({str(root) for root in roots})
+            return None
+        # Only expand a single sign pair. Multiple signs may be correlated.
+        if line.count("±") > 1:
+            return None
+        variants = [line.replace("±", sign) for sign in ("+", "-")] if "±" in line else [line]
+        found = sp.S.EmptySet
+        for variant in variants:
+            left, right = variant.split("=")
+            if (_parse(left, []).free_symbols | _parse(right, []).free_symbols) != {
+                sp.Symbol(var, real=True)
+            }:
+                return None
+            found |= _set(left, right, var)
+        return (
+            sorted(str(value) for value in found) if isinstance(found, sp.FiniteSet) or not found else None
+        )
+    if op == "arithmetic":
+        expressions = [_parse(piece, []) for piece in args[0].split("=")]
+        if len(expressions) < 2 or any(expr.free_symbols for expr in expressions):
+            return None
+        return next(
+            (
+                (str(expressions[i - 1]), i)
+                for i, expr in enumerate(expressions[1:], 1)
+                if sp.simplify(expr - expressions[i - 1]).is_zero is False
+            ),
+            None,
+        )
     if op == "steps":
         a, b = args
         left, right = a.split("="), b.split("=")
@@ -287,11 +324,26 @@ def solve_equation(lhs, rhs="0", var="x"):
     return _call("solve", lhs, rhs, var)
 
 
+def line_roots(line, var):
+    return _call("line_roots", line, var)
+
+
+def arithmetic_error(line):
+    return _call("arithmetic", line)
+
+
 def same_solution_set(a, b):
     return _call("steps", a, b)
 
 
 def step_equivalent(a, b):
+    if re.search(r"±|\+-|\+/-|\bor\b|\band\b|या|और", a + " " + b):
+        variables = set(re.findall(r"\b[a-z]\b", normalize(a + " " + b)))
+        if len(variables) == 1:
+            variable = variables.pop()
+            left, right = line_roots(a, variable), line_roots(b, variable)
+            if left is not None and right is not None:
+                return answers_match(left, right)
     return same_solution_set(a, b)
 
 

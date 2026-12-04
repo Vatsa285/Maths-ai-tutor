@@ -6,6 +6,7 @@ import httpx
 import pytest
 from PIL import Image
 from fastapi.testclient import TestClient
+from google.genai.errors import ClientError
 from app.config import Settings, settings
 from app.errors import LLMOutputError, Problem
 from app.imaging import prepare
@@ -98,7 +99,7 @@ async def test_invalid_repair_and_fallback(monkeypatch):
         await generate(Client(config()))
 
 
-async def test_transient_retry_timeout_budget(monkeypatch):
+async def test_transient_timeout_retry_and_no_lifetime_provider_limit(monkeypatch):
     attempts = []
 
     async def fake(*_):
@@ -112,9 +113,46 @@ async def test_transient_retry_timeout_budget(monkeypatch):
     conf.llm_max_retries = 1
     client = Client(conf)
     assert (await generate(client)).message == "Ready?" and client.calls == 2
-    client.config.call_budget = 2
-    with pytest.raises(Problem, match="limit"):
-        await generate(client)
+    for _ in range(60):
+        assert (await generate(client)).message == "Ready?"
+    assert client.calls == 62
+
+
+async def test_quota_cooldown_returns_without_retrying(monkeypatch):
+    async def limited(*args):
+        raise ClientError(
+            429,
+            {
+                "error": {
+                    "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "50s"}]
+                }
+            },
+        )
+
+    monkeypatch.setattr(gemini, "request", limited)
+    conf = config()
+    conf.llm_max_retries = 3
+    client = Client(conf)
+    with pytest.raises(Problem) as err:
+        await asyncio.wait_for(generate(client), 1)
+    assert err.value.error["code"] == "provider_quota" and client.calls == 1
+
+
+async def test_retry_after_model_access_is_restored(monkeypatch):
+    async def missing(*args):
+        raise ClientError(404, {})
+
+    async def restored(*args):
+        return '{"message":"Ready?"}', 1
+
+    monkeypatch.setattr(gemini, "request", missing)
+    client = Client(config())
+    with pytest.raises(Problem) as err:
+        await generate(client, "vision")
+    assert err.value.error["code"] == "provider_model" and "VISION_MODEL" in client.config.reason
+    monkeypatch.setattr(gemini, "request", restored)
+    assert (await generate(client, "vision")).message == "Ready?"
+    assert not client.config.reason
 
 
 async def test_cache_no_network_or_student_record(tmp_path, monkeypatch):
@@ -165,7 +203,7 @@ async def test_session_lock_serialises():
     async def change():
         async with transaction(s.id) as work:
             await asyncio.sleep(0.01)
-            work.state.total_attempts += 1
+            work.state.help_used += 1
 
     await asyncio.gather(change(), change())
-    assert s.state.total_attempts == 2
+    assert s.state.help_used == 2

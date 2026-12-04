@@ -1,4 +1,4 @@
-"""Serve Kalam's public API and the mobile notebook interface."""
+"""Serve AnkhaBodha's public API and the mobile notebook interface."""
 
 from fastapi import FastAPI
 from app.config import settings
@@ -32,7 +32,7 @@ async def lifespan(app):
             await task
 
 
-app = FastAPI(title="Kalam", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+app = FastAPI(title="AnkhaBodha", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.add_middleware(BoundRequests)
 app.include_router(router)
 
@@ -73,6 +73,7 @@ async def config():
         "languages": ["en", "hi", "hinglish"],
         "max_images": settings.max_images,
         "max_upload_mb": settings.max_upload_mb,
+        "read_timeout_s": settings.llm_timeout_s,
         "allow_full_solution": settings.allow_full_solution,
         "debug_panel": settings.debug_panel,
         "samples": catalog(),

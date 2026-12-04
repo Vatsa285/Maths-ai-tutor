@@ -28,6 +28,13 @@ class Step(Model):
     uncertain: list[Span] = []
 
 
+class PageRegion(Model):
+    image_index: int
+    bbox: list[float] | None = Field(
+        description="Tight [left, top, right, bottom] in 0..1 page coordinates."
+    )
+
+
 class ReadResult(Model):
     is_maths: bool
     legible: bool
@@ -35,6 +42,9 @@ class ReadResult(Model):
     rotation_needed: Literal[0, 90, 180, 270] = 0
     question_text: str | None = Field(None, max_length=5000)
     question_source: Literal["photo", "typed", "missing"] = "photo"
+    question_regions: list[PageRegion] = Field(
+        default_factory=list, description="Visible question text on each photographed page."
+    )
     parts: list[Short] = []
     steps: list[Step] = Field(default_factory=list, max_length=100)
     final_answer_text: Short | None = None
@@ -133,12 +143,20 @@ class ReplyAnalysis(Model):
     reasoning_sound: bool = True
 
 
+class ReasonCheck(Model):
+    consistent: bool
+
+
 class Wording(Model):
     message: Short
 
 
 class Judge(Model):
     reveals: bool
+
+
+class FollowupReview(Judge):
+    repeats_task: bool
 
 
 class Twin(Model):
@@ -157,11 +175,16 @@ class TurnRequest(Model):
     turn_id: str = Field(min_length=1, max_length=100)
     text: str = Field("", max_length=32000)
     image: str | None = Field(None, max_length=14500000)
+    twin_round: Literal[1, 2] | None = None
     confirm: bool = False
 
 
 class LangRequest(Model):
     language: Language
+
+
+class MistakeLocation(PageRegion):
+    step_id: int
 
 
 class PublicRead(Model):
@@ -190,3 +213,4 @@ class PublicTurn(Model):
     can_reveal: bool = False
     action: str = ""
     highlighted_step: int | None = None
+    twins_solved: int = 0

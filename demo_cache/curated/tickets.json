@@ -39,6 +39,17 @@
     "final_answer_correct": false,
     "prerequisite_concept": "Word problems"
   },
+  "second_twin": {
+    "problem": "Two adult tickets and three child tickets cost ₹112. Adults pay ₹6 extra. Find the child fare.",
+    "answers": [
+      "20"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "5x+12",
+      "rhs": "112"
+    }
+  },
   "twin": {
     "problem": "Three adult tickets and one child ticket cost ₹108. Adults pay ₹8 extra. Find the child fare.",
     "answers": [

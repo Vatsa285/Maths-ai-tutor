@@ -36,6 +36,17 @@
     "final_answer_correct": true,
     "prerequisite_concept": "Checking a method"
   },
+  "second_twin": {
+    "problem": "Solve 5x − 6 = 29.",
+    "answers": [
+      "7"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "5x-6",
+      "rhs": "29"
+    }
+  },
   "twin": {
     "problem": "Solve 4x − 3 = 33.",
     "answers": [

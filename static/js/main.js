@@ -26,7 +26,8 @@ let cfg,
   busy = false,
   controller = null,
   edit = null,
-  pending = null;
+  pending = null,
+  practiceAttempted = null;
 const saved = (v) =>
   storage("sessionStorage", v ? "setItem" : "removeItem", "kalam-session", v);
 function header() {
@@ -171,7 +172,7 @@ function home() {
   canvas.setAttribute("role", "img");
   canvas.setAttribute(
     "aria-label",
-    "Notebook illustration with a teacher circling a changed sign",
+    "Notebook illustration with a red box around a sign error",
   );
   art.append(canvas);
   hero.append(words, art);
@@ -312,17 +313,7 @@ function progress(key) {
   const box = e("section", "card progress");
   box.append(e("div", "spinner"), e("h2", "", t(key)));
   box.setAttribute("aria-live", "polite");
-  box.append(
-    button(
-      t("cancel"),
-      () => {
-        controller?.abort();
-        if (s) restore().catch(showError);
-        else home();
-      },
-      "textbtn",
-    ),
-  );
+  box.append(button(t("cancel"), () => controller?.abort(), "textbtn"));
   root.append(box);
   return box;
 }
@@ -349,39 +340,86 @@ function start(sample) {
       );
       s = newSession;
       saved(s.session_id);
-      await stream(base() + "/read", null, () => progress("reading"), sig);
-      await restore();
     } catch (err) {
-      if (!s) home();
-      else await restore();
+      home();
       throw err;
     }
+    await readCurrent(controller);
   });
 }
-async function restore() {
-  s = await api(base());
+async function readCurrent(request) {
+  progress("reading");
+  let timedOut = false;
+  const timer = setTimeout(
+    () => {
+      timedOut = true;
+      request.abort();
+    },
+    (cfg.read_timeout_s + 10) * 1000,
+  );
+  try {
+    await stream(base() + "/read", null, undefined, request.signal);
+    await restore(request.signal);
+  } catch (err) {
+    if (err.code === "expired") throw err;
+    if (timedOut)
+      readScreen({ code: "provider_timeout", message: t("readTimeout") });
+    else readScreen(err.name === "AbortError" ? null : err);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function readScreen(err) {
+  const box = e("section", "card progress");
+  box.append(e("h2", "", t(err ? "readFailed" : "read")));
+  if (err) {
+    const message = e("p", "warning", errorText(err.code, err.message));
+    message.setAttribute("role", "alert");
+    box.append(message);
+  }
+  const actions = e("div", "actions center");
+  actions.append(
+    button(
+      t(err ? "retryRead" : "read"),
+      () =>
+        run(async () => {
+          controller = new AbortController();
+          await readCurrent(controller);
+        }),
+      "primary",
+    ),
+    button(t("new"), resetAsk),
+  );
+  box.append(actions);
+  root.replaceChildren(box);
+}
+async function restore(signal) {
+  s = await api(base(), "GET", undefined, signal);
   header();
-  if (s.phase === "read") {
-    root.replaceChildren(
-      button(
-        t("read"),
-        () =>
-          run(async () => {
-            controller = new AbortController();
-            await stream(
-              base() + "/read",
-              null,
-              () => progress("reading"),
-              controller.signal,
-            );
-            await restore();
-          }),
-        "primary",
-      ),
-      button(t("new"), resetAsk),
-    );
-  } else if (s.phase === "confirm") review();
-  else chat();
+  if (s.phase === "read") readScreen();
+  else if (s.phase === "confirm") review();
+  else {
+    chat();
+    const practice = s.session_id + "|" + s.twins_solved;
+    if (s.phase === "practice" && practice !== practiceAttempted) {
+      practiceAttempted = practice;
+      try {
+        await openTwin(signal);
+      } catch (err) {
+        showError(err);
+      }
+    }
+  }
+}
+async function openTwin(signal) {
+  const waiting = e("p", "waiting", t("preparingTwin"));
+  root.append(waiting);
+  try {
+    await api(base() + "/twin", "POST", undefined, signal);
+    await restore(signal);
+  } finally {
+    waiting.remove();
+  }
 }
 function review() {
   root.replaceChildren();
@@ -496,7 +534,11 @@ function review() {
     button(
       t("add"),
       () => {
-        edit.steps.push({ id: edit.steps.length + 1, text: "" });
+        edit.steps.push({
+          id: edit.steps.length + 1,
+          text: "",
+          image_index: -1,
+        });
         edit.page = Math.floor((edit.steps.length - 1) / pageSize);
         review();
       },
@@ -529,7 +571,8 @@ function review() {
             edit = null;
             await restore();
           } catch (err) {
-            review();
+            if (err.name === "AbortError") await restore();
+            else review();
             throw err;
           }
         });
@@ -542,9 +585,10 @@ function review() {
   right.append(actions);
 }
 function send(text, op) {
-  if (!text.trim() && op === "reply") return;
+  if (!text.trim() && (op === "reply" || op === "twin/answer")) return;
   run(async () => {
-    const key = op + "|" + text;
+    const round = op === "twin/answer" ? s.twins_solved + 1 : undefined;
+    const key = op + "|" + round + "|" + text;
     if (!pending || pending.key !== key) pending = { key, id: turnId() };
     const waiting = e("p", "waiting", t("checking"));
     root.append(waiting);
@@ -552,6 +596,7 @@ function send(text, op) {
       const turn = await api(base() + "/" + op, "POST", {
         turn_id: pending.id,
         text,
+        twin_round: round,
         confirm: op === "reveal",
       });
       pending = null;
@@ -566,11 +611,16 @@ function chat() {
   root.replaceChildren();
   renderChat(root, s, {
     send,
-    twin: () =>
+    mark: (step_id, image_index, bbox) =>
       run(async () => {
-        await api(base() + "/twin", "POST");
+        await api(base() + "/mistake-location", "POST", {
+          step_id,
+          image_index,
+          bbox,
+        });
         await restore();
       }),
+    twin: () => run(openTwin),
     reset: resetAsk,
     lang: changeLang,
     reveal: () => decision(t("confirmReveal"), () => send("", "reveal")),

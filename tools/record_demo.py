@@ -44,15 +44,16 @@ async def record(name, language, interactive):
     opening = await begin(s)
     if interactive:
         print(opening["message"])
-        while s.state.phase not in ("done", "twin"):
+        while s.state.phase != "done":
+            if s.state.phase == "practice":
+                print("Twin:", await make_twin(s))
             text = input("Demo learner reply (or /hint, /stop): ").strip()
             if text == "/stop":
                 return
             answer = await reply(s, None if text == "/hint" else text)
             print(answer["message"])
-        if s.state.phase == "done" and s.action in ("correct", "complete", "reveal"):
-            print("Twin:", await make_twin(s))
     index = {
+        "dialogue_version": 2,
         "title": "Recorded notebook · " + name.replace("_", " "),
         "question": s.read.question_text,
         "photo": photo.name,

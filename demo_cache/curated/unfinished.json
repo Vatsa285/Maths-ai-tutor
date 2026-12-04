@@ -34,6 +34,18 @@
     "final_answer_correct": false,
     "prerequisite_concept": "An unfinished proof of work"
   },
+  "second_twin": {
+    "problem": "Find the roots of x² − 13x + 40 = 0.",
+    "answers": [
+      "5",
+      "8"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "x^2-13x+40",
+      "rhs": "0"
+    }
+  },
   "twin": {
     "problem": "Find the roots of x² − 9x + 20 = 0.",
     "answers": [

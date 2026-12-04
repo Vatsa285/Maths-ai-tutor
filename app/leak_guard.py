@@ -106,9 +106,9 @@ def borderline(message, items):
     return any(rational(m[0]) in numbers for m in _NUMBER.finditer(normalize(message)))
 
 
-def lint(msg, level, lang):
+def lint(msg, level, lang, *, question=True):
     cap = [40, 40, 60, 60, 120, 80, 80, 1000][level]
-    if len(msg.split()) > cap or not 1 <= msg.count("?") <= (2 if level == 4 else 1):
+    if len(msg.split()) > cap or msg.count("?") != int(question):
         return False
     if re.search(r"(?im)^\s*#|[{}]\s*\"|\b(obviously|simply|easy|just)\b", msg):
         return False

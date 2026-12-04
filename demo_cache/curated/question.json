@@ -31,6 +31,17 @@
     "final_answer_correct": false,
     "prerequisite_concept": "A fresh start"
   },
+  "second_twin": {
+    "problem": "Solve 8x − 5 = 43.",
+    "answers": [
+      "6"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "8x-5",
+      "rhs": "43"
+    }
+  },
   "twin": {
     "problem": "Solve 3x − 6 = 21.",
     "answers": [

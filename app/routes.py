@@ -16,13 +16,14 @@ from app.imaging import prepare
 from app.llm.base import Client
 from app.llm.cache import Cache
 from app.config import ROOT
-from app.pipeline.read import read_notebook, tidy
+from app.pipeline.read import read_notebook, tidy, valid_box
 from app.pipeline.solve import solve
 from app.pipeline.turn import begin, reply, append
 from app.pipeline.twin import make_twin
+from app.phrases import phrase
 from app.policy import can_reveal
 from app.redact import public, reading, marking
-from app.schemas import Confirm, TurnRequest, LangRequest
+from app.schemas import Confirm, TurnRequest, LangRequest, MistakeLocation
 from app.session import Session, store
 
 router = APIRouter()
@@ -48,6 +49,8 @@ async def transaction(key):
             "diagnosis",
             "state",
             "messages",
+            "redo_steps",
+            "corrections",
             "receipts",
             "twin",
             "events",
@@ -81,8 +84,12 @@ async def create(request: Request):
             blobs = [data]
             s.llm = Client(replay=True)
             if not s.pack:
-                s.llm.cache = Cache(ROOT / "demo_cache/recordings" / sample)
+                recording = ROOT / "demo_cache/recordings" / sample
+                s.llm.cache = Cache(recording)
                 s.llm.exact_dialogue = True
+                s.llm.legacy_dialogue = (
+                    json.loads((recording / "index.json").read_text("utf-8")).get("dialogue_version", 1) < 2
+                )
         else:
             uploads = form.getlist("images") + form.getlist("images[]")
             if len(uploads) > settings.max_images:
@@ -91,8 +98,8 @@ async def create(request: Request):
                 if not hasattr(upload, "read"):
                     raise Problem("format", "Choose an image file.", 415)
                 blobs.append(await upload.read(settings.max_upload_mb * 1024**2 + 1))
-            if settings.reason:
-                raise Problem("not_ready", settings.reason, 503)
+            if settings.setup_error:
+                raise Problem("not_ready", settings.setup_error, 503)
         if not (blobs or q.strip() or steps.strip()):
             raise Problem("empty", "Add a photo or type a question first.", 400)
         for data in blobs:
@@ -143,7 +150,15 @@ async def read(key: str):
         async with transaction(key) as s:
             if not s.read:
                 yield event("stage", "read")
-                s.read = await read_notebook(s.llm, s.images, s.typed_question, s.typed_steps)
+                try:
+                    async with asyncio.timeout(settings.llm_timeout_s):
+                        s.read = await read_notebook(s.llm, s.images, s.typed_question, s.typed_steps)
+                except TimeoutError:
+                    raise Problem(
+                        "provider_timeout",
+                        "Reading timed out. Your notebook is saved here. Please retry.",
+                        503,
+                    ) from None
                 s.state.phase = "confirm"
                 if s.read.question_text and s.read.is_maths and s.read.legible:
                     s.pending_question = s.read.question_text
@@ -170,6 +185,10 @@ async def confirm(key: str, body: Confirm):
             s.read.question_text = q
             s.read.steps = [v.model_copy(deep=True) for v in body.steps]
             tidy(s.read, len(s.images))
+            # Confirmed text is the learner's reading of the page.
+            for step in s.read.steps:
+                step.uncertain = []
+                step.confidence = 1
             if any(s.quality) and not s.typed_steps:
                 for step in s.read.steps:
                     if step.bbox and 0 <= step.image_index < len(s.quality) and s.quality[step.image_index]:
@@ -232,11 +251,12 @@ async def respond(key: str, body: TurnRequest, request: Request):
                 "Try the current step before requesting the full solution.",
             )
             s.state.level = s.state.max_level_reached = 7
-            s.state.phase = "done"
-            result = append(s, "\n".join(v.text for v in s.reference.steps), "reveal")
+            s.state.phase = "redo"
+            solution = "\n".join(v.text for v in s.reference.steps)
+            result = append(s, solution + "\n\n" + phrase("reveal_retry", s.language), "reveal")
         else:
             if operation == "twin/answer":
-                require(s.state.phase == "twin")
+                require(s.state.phase == "twin" and body.twin_round in (None, s.twins_solved + 1))
             text = await photo_lines(s, body.image) if body.image else body.text
             result = await reply(s, None if operation == "hint" else text[:2000])
             if len(text) > 2000:
@@ -257,15 +277,24 @@ async def twin(key: str):
     async with transaction(key) as s:
         if s.state.phase == "twin":
             return {"problem": s.twin.problem}
-        require(
-            s.state.phase == "done" and not s.mastered and s.action in ("correct", "complete", "reveal")
-        )
+        require(s.state.phase == "practice" and not s.mastered)
         return {"problem": await make_twin(s)}
 
 
 @router.get("/api/sessions/{key}")
 async def restore(key: str):
     return public(store.get(key))
+
+
+@router.post("/api/sessions/{key}/mistake-location")
+async def mark_location(key: str, body: MistakeLocation):
+    async with transaction(key) as s:
+        require(s.state.phase == "tutor" and s.diagnosis and s.diagnosis.first_error_step == body.step_id)
+        if not valid_box(body.bbox, body.image_index, len(s.images)):
+            raise Problem("input", "Select a tight box around the marked line.")
+        step = next(step for step in s.read.steps if step.id == body.step_id)
+        step.image_index, step.bbox = body.image_index, body.bbox
+    return {"ok": True}
 
 
 @router.get("/api/sessions/{key}/images/{index}")

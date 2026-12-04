@@ -8,7 +8,7 @@ from app.config import settings
 from app.errors import Problem
 from app.llm.base import Client
 from app.policy import State
-from app.schemas import ReadResult, Reference, Diagnosis, Twin
+from app.schemas import ReadResult, Reference, Diagnosis, Step, Twin
 
 
 @dataclass
@@ -29,14 +29,20 @@ class Session:
     diagnosis: Diagnosis | None = None
     state: State = field(default_factory=State)
     messages: list = field(default_factory=list)
+    redo_steps: list[Step] = field(default_factory=list)
+    corrections: dict[int, str] = field(default_factory=dict)
     receipts: dict = field(default_factory=dict)
     twin: Twin | None = None
     twins: int = 0
-    mastered: bool = False
+    twins_solved: int = 0
     events: list = field(default_factory=list)
     action: str = ""
     pending_solve: object = None
     pending_question: str = ""
+
+    @property
+    def mastered(self):
+        return self.twins_solved == 2
 
 
 class Store:

@@ -35,6 +35,17 @@
     "final_answer_correct": true,
     "prerequisite_concept": "Linear equations"
   },
+  "second_twin": {
+    "problem": "Solve 9x + 4 = 58.",
+    "answers": [
+      "6"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "9x+4",
+      "rhs": "58"
+    }
+  },
   "twin": {
     "problem": "Solve 7x + 2 = 37.",
     "answers": [

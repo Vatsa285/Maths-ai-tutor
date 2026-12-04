@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
-    _provider_problem: str = PrivateAttr("")
+    _model_errors: dict[str, str] = PrivateAttr(default_factory=dict)
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore")
     llm_provider: Literal["gemini", "anthropic", "openai"] = "gemini"
     llm_mode: Literal["live", "record", "replay"] = "replay"
@@ -28,22 +28,25 @@ class Settings(BaseSettings):
     debug_panel: bool = False
     rate_limit_per_min: int = Field(30, ge=1)
     session_cap: int = 200
-    call_budget: int = 60
 
     @property
     def key(self):
         return getattr(self, self.llm_provider + "_api_key").get_secret_value()
 
     @property
-    def reason(self):
+    def setup_error(self):
         if self.llm_mode != "replay":
-            if self._provider_problem:
-                return self._provider_problem
             if not self.key:
                 return "Add your provider key in the server .env file, or open a sample notebook."
             if not all([self.reason_model, self.vision_model, self.fast_model]):
                 return "Set the three model IDs in the server .env file, or open a sample notebook."
         return ""
+
+    @property
+    def reason(self):
+        if self.llm_mode == "replay":
+            return ""
+        return self.setup_error or next(iter(self._model_errors.values()), "")
 
 
 settings = Settings()

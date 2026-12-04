@@ -11,3 +11,6 @@ class Problem(Exception):
 class LLMOutputError(Problem):
     def __init__(self):
         super().__init__("provider_output", "The tutor could not read that response. Please retry.", 503)
+
+
+RECOVERABLE_PROVIDER_ERRORS = {"provider_busy", "provider_quota", "provider_timeout", "provider_output"}

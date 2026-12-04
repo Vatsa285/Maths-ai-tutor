@@ -9,7 +9,6 @@ class State:
     phase: str = "read"
     level: int = 0
     attempts_at_level: int = 0
-    total_attempts: int = 0
     confusion_score: float = 0
     consecutive_vague: int = 0
     consecutive_ask_answer: int = 0
@@ -23,7 +22,7 @@ class State:
 
 def initial(d, checkable, low=False):
     level = 2 if d.error_class == "misconception" else 0 if checkable else 1
-    phase = "done" if d.verdict == "correct" else "tutor"
+    phase = "practice" if d.verdict == "correct" else "tutor"
     return State(level=level, max_level_reached=level, phase=phase, low_trust=low)
 
 
@@ -45,9 +44,7 @@ def can_reveal(s, allowed):
 
 
 def next_state(state, analysis: ReplyAnalysis | None, diagnosis=None, *, vague=False):
-    s = replace(state, total_attempts=state.total_attempts + 1, style=())
-    if s.total_attempts >= 40:
-        return replace(s, phase="done"), "break"
+    s = replace(state, style=())
     if analysis is None:
         if s.level >= 4 and not s.attempts_at_level:
             return s, "try_first"
@@ -60,10 +57,10 @@ def next_state(state, analysis: ReplyAnalysis | None, diagnosis=None, *, vague=F
         return s, "pause" if s.consecutive_off >= 3 else "redirect"
     if c == "emotional":
         return replace(s, style=("simplify",)), "empathy"
-    if c in ("denies_hypothesis", "explains_own_thinking"):
-        return s, "rediagnose"
     if analysis.reasoning_sound and (c == "correct_fix" or analysis.resolves_step):
         return replace(s, phase="redo"), "resolved"
+    if c in ("denies_hypothesis", "explains_own_thinking"):
+        return s, "rediagnose"
     if c == "correct_fix" and not analysis.reasoning_sound:
         return s, "why"
     if c == "partial_fix":

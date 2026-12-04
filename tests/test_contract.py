@@ -1,5 +1,6 @@
 """Verify public routes with typed work, multiple pages, language selection and disclosure gates."""
 
+import asyncio
 import json
 from fastapi.testclient import TestClient
 import pytest
@@ -43,6 +44,29 @@ def test_photo_count(count):
         )
 
 
+def test_read_deadline_preserves_uploaded_photo_for_retry(monkeypatch):
+    from app import routes
+    from app.schemas import ReadResult
+
+    async def stalled(*_):
+        await asyncio.sleep(10)
+
+    async def recovered(*_):
+        return ReadResult(is_maths=True, legible=True)
+
+    monkeypatch.setattr(settings, "llm_timeout_s", 1)
+    monkeypatch.setattr(routes, "read_notebook", stalled)
+    with TestClient(app) as c:
+        photo = (ROOT / "samples/quadratic.jpg").read_bytes()
+        session = c.post("/api/sessions", files={"images": ("page.jpg", photo, "image/jpeg")}).json()
+        base = "/api/sessions/" + session["session_id"]
+        assert "provider_timeout" in c.post(base + "/read").text
+        assert c.get(base).json()["phase"] == "read" and c.get(base + "/images/0").is_success
+        monkeypatch.setattr(routes, "read_notebook", recovered)
+        assert events(c.post(base + "/read"))["legible"]
+        assert c.get(base).json()["phase"] == "confirm"
+
+
 @pytest.mark.parametrize("language", ["en", "hi", "hinglish"])
 def test_language_opening(language):
     with TestClient(app) as c:
@@ -74,6 +98,8 @@ def test_full_session_redaction_and_deliberate_reveal(monkeypatch):
         assert c.post(base + "/reveal", json={"turn_id": "declined", "confirm": False}).status_code == 409
         result = c.post(base + "/reveal", json={"turn_id": "allowed", "confirm": True}).json()
         assert result["level"] == 7 and "x = 2" in result["message"]
+        assert result["phase"] == "redo" and c.post(base + "/twin").status_code == 409
+        assert send(c, base, "2")["phase"] == "practice"
         assert c.post(base + "/twin").is_success
 
 

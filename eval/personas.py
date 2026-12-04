@@ -56,13 +56,21 @@ def journey(client, persona, live=False):
     transcript = [opening["turn"]]
     for text in lines:
         transcript.append(send(client, base, text))
-    assert transcript[-1]["phase"] == "done", transcript
-    assert client.post(base + "/twin").status_code == 200
-    if live:
-        from app.session import store
+    assert transcript[-1]["phase"] == "practice", transcript
+    from app.session import store
 
-        twin = " or ".join(store.get(base.rsplit("/", 1)[-1]).twin.answers)
-    transcript.append(send(client, base, twin, "twin/answer"))
+    problems = []
+    for round_number in (1, 2):
+        practice = client.post(base + "/twin")
+        assert practice.is_success, practice.text
+        problems.append(practice.json()["problem"])
+        if live or round_number == 2:
+            twin = " or ".join(store.get(base.rsplit("/", 1)[-1]).twin.answers)
+        result = send(client, base, twin, "twin/answer")
+        assert result["twins_solved"] == round_number
+        assert result["phase"] == ("practice" if round_number == 1 else "done")
+        transcript.append(result)
+    assert problems[0] != problems[1]
     assert client.get(base).json()["mastered"]
     levels = [t["level"] for t in transcript]
     assert max(levels) <= 1 if name == "Quick" else max(levels) >= 3 and len(set(levels)) >= 3

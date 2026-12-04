@@ -26,7 +26,7 @@ def marking(s):
         belief = None
     return PublicDiagnosis(
         verdict=d.verdict,
-        first_error_step=d.first_error_step,
+        first_error_step=d.first_error_step if s.state.phase == "tutor" else None,
         sound_steps=d.sound_steps,
         followthrough_steps=d.followthrough_steps,
         belief_hypothesis=belief,
@@ -41,7 +41,8 @@ def turn(s, msg, action):
         help_used=s.state.help_used,
         can_reveal=can_reveal(s.state, settings.allow_full_solution),
         action=action,
-        highlighted_step=s.diagnosis.first_error_step,
+        highlighted_step=s.diagnosis.first_error_step if s.state.phase == "tutor" else None,
+        twins_solved=s.twins_solved,
     ).model_dump()
 
 
@@ -59,10 +60,11 @@ def public(s):
         messages=s.messages,
         can_reveal=can_reveal(s.state, settings.allow_full_solution),
         action=s.action,
-        twin=s.twin.problem if s.twin else None,
+        twin=s.twin.problem if s.twin and s.state.phase == "twin" else None,
         mastered=s.mastered,
         low_trust=s.state.low_trust,
         twins=s.twins,
+        twins_solved=s.twins_solved,
         mode=s.llm.mode,
         solution_used=s.state.max_level_reached == 7,
     )

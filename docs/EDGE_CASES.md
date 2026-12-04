@@ -6,7 +6,7 @@
 
 | ID | Case | Handling and evidence |
 |---|---|---|
-| A1 | Sideways page | EXIF transpose is tested in test_read. READ can request one clockwise retry. Mixed orientations on a multi-page batch need a manual check. |
+| A1 | Sideways page | EXIF transpose and mixed orientations are covered in `test_read`. Live uploads can rotate and reread each page independently. |
 | A2 | HEIC | Decode by content and re-encode JPEG. test_heic_and_pixel_cap creates a real HEIF image. |
 | A3 | Oversize | Browser resizes to 1600px. Per-file and whole-request limits return 413. Tests in test_read and test_hardening. |
 | A4 | Thumbnail | Reject a short side below 300px and ask for a closer photo. Test in test_read. |
@@ -95,6 +95,6 @@
 | D10 | Cross-origin requests / unsafe markup | Same-origin mutations, CSP, disabled framing and DOM text rendering. HTTP header tests. |
 | D11 | Restart | Memory is discarded; 404 offers a new session. Delete-and-restore test exercises the same response. |
 | D12 | Slow network | Client compression, real upload fraction, SSE stage updates and restore. Physical low-bandwidth device QA is pending. |
-| D13 | Cost | Output-token limit, bounded retries and shared per-session call budget. Budget test. |
+| D13 | Cost | Output-token limit, bounded provider retries and request rate limits. The conversation has no fixed turn limit. |
 | D14 | Clock shift | TTL and token refill use monotonic time. TTL test advances the stored monotonic timestamp. |
 

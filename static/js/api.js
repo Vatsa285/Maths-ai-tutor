@@ -21,6 +21,7 @@ export function upload(form, progress, signal) {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/sessions");
     xhr.responseType = "json";
+    xhr.timeout = 120000;
     xhr.upload.onprogress = (evt) => {
       if (evt.lengthComputable) progress(evt.loaded / evt.total);
     };
@@ -29,6 +30,7 @@ export function upload(form, progress, signal) {
         ? resolve(xhr.response)
         : reject(error(xhr.response?.error));
     xhr.onerror = () => reject(error());
+    xhr.ontimeout = () => reject(new Error(t("uploadTimeout")));
     xhr.onabort = () => reject(new DOMException("Cancelled", "AbortError"));
     signal?.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(form);
@@ -58,7 +60,7 @@ export async function stream(url, body, onStage, signal) {
       const type = lines[0].slice(7),
         data = JSON.parse(lines[1].slice(6));
       if (type === "error") throw error(data);
-      if (type === "stage") onStage(data);
+      if (type === "stage") onStage?.(data);
       if (type === "result") result = data;
     }
     if (chunk.done) break;

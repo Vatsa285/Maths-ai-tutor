@@ -1,99 +1,149 @@
-// Mark only validated boxes on the processed image used by the transcription model.
-import { e, button, math } from "./ui.js";
+// Keep the active error anchored to its original page as the notebook is resized.
+import { button, e } from "./ui.js";
 import { t } from "./i18n.js";
-export function marks(session) {
+
+export function marks(session, mark) {
   const region = e("div", "marks");
-  const d = session.diagnosis || {},
-    steps = session.read.steps;
-  function state(s) {
-    return s.struck_out || s.kind === "scratch"
-      ? "scratch"
-      : s.id === d.first_error_step
-        ? "marked"
-        : d.sound_steps?.includes(s.id)
-          ? "sound"
-          : d.followthrough_steps?.includes(s.id)
-            ? "follow"
-            : "";
+  const steps = session.read.steps;
+  const active =
+    session.phase === "tutor" && session.diagnosis?.verdict === "incorrect"
+      ? steps.find((step) => step.id === session.diagnosis.first_error_step)
+      : null;
+  if (active && !active.bbox && session.images.length && mark) {
+    region.append(
+      e("p", "warning", t("missingBox").replace("{line}", active.id)),
+    );
   }
   session.images.forEach((url, index) => {
     const figure = e("figure", "sheet"),
-      wrap = e("div", "photo-wrap"),
-      img = e("img"),
-      canvas = e("canvas", "overlay"),
-      caption = e("figcaption", "", t("photo") + " " + (index + 1));
-    img.alt = t("photo") + " " + (index + 1);
+      wrap = e("div", "photo-wrap");
+    const surface = e("div", "photo-surface"),
+      img = e("img");
+    const caption = e("figcaption", "", t("photo") + " " + (index + 1));
+    img.alt = caption.textContent;
     img.src = url;
-    wrap.append(img, canvas);
-    figure.append(wrap, caption);
-    region.append(figure);
-    const local = steps.filter((s) => s.image_index === index && s.bbox);
-    function paint() {
-      const w = img.naturalWidth,
-        h = img.naturalHeight;
-      if (!w) return;
-      canvas.width = w;
-      canvas.height = h;
-      const g = canvas.getContext("2d");
-      for (const s of local) {
-        const [a, b, c, d] = s.bbox;
-        const x = a * w,
-          y = b * h,
-          bw = (c - a) * w,
-          bh = (d - b) * h,
-          k = state(s);
-        g.lineWidth = Math.max(2, w / 280);
-        g.strokeStyle =
-          k === "marked" ? "#ba4934" : k === "sound" ? "#327151" : "#607a85";
-        g.fillStyle = k === "sound" ? "#81b98729" : "#ffffff09";
-        g.setLineDash(k === "follow" ? [8, 7] : []);
-        g.beginPath();
-        if (k === "marked")
-          g.ellipse(
-            x + bw / 2,
-            y + bh / 2,
-            bw / 2 + w * 0.008,
-            bh * 0.62,
-            -0.028,
-            0,
-            Math.PI * 2,
-          );
-        else g.rect(x, y, bw, bh);
-        g.fill();
-        g.stroke();
-        if (k === "sound") {
-          g.beginPath();
-          g.moveTo(x + bw + 6, y + bh * 0.5);
-          g.lineTo(x + bw + 12, y + bh * 0.7);
-          g.lineTo(x + bw + 24, y + bh * 0.25);
-          g.stroke();
-        }
-      }
+    surface.append(img);
+    if (active?.image_index === index && active.bbox) {
+      const [left, top, right, bottom] = active.bbox;
+      const box = e("button", "mistake-box");
+      box.type = "button";
+      box.dataset.step = String(active.id);
+      box.setAttribute("aria-label", t("marked") + " " + active.id);
+      positionBox(box, [left, top, right, bottom]);
+      box.onclick = () => {
+        caption.textContent = active.id + " · " + active.text;
+      };
+      surface.append(box);
     }
-    img.onload = paint;
-    if (img.complete) paint();
-    canvas.onclick = (ev) => {
-      const r = canvas.getBoundingClientRect(),
-        x = (ev.clientX - r.left) / r.width,
-        y = (ev.clientY - r.top) / r.height;
-      const line = local.find(
-        (s) =>
-          s.bbox[0] <= x && x <= s.bbox[2] && s.bbox[1] <= y && y <= s.bbox[3],
+    // Unmarked lines can still be inspected during transcription review.
+    img.onclick = (event) => {
+      const bounds = img.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const line = steps.find(
+        ({ image_index, bbox }) =>
+          image_index === index &&
+          bbox &&
+          bbox[0] <= x &&
+          x <= bbox[2] &&
+          bbox[1] <= y &&
+          y <= bbox[3],
       );
       if (line) caption.textContent = line.id + " · " + line.text;
     };
+    wrap.append(surface);
+    figure.append(wrap, caption);
+    if (active && !active.bbox && mark) {
+      figure.append(
+        button(
+          t("locateLine"),
+          () =>
+            selectBox(surface, caption, active.id, (box) =>
+              mark(active.id, index, box),
+            ),
+          "textbtn",
+        ),
+      );
+    }
+    region.append(figure);
   });
   if (steps.length) {
     const list = e("ol", "line-list");
-    for (const s of steps) {
-      const k = state(s),
-        item = e("li", k);
-      item.append(e("span", "line-id", String(s.id)), e("span", "", s.text));
-      if (k)
-        item.append(e("small", "", t(k === "scratch" ? "reviewLines" : k)));
+    for (const step of steps) {
+      const marked = step.id === active?.id;
+      const item = e("li", marked ? "marked" : "");
+      item.append(
+        e("span", "line-id", String(step.id)),
+        e("span", "", step.text),
+      );
+      if (marked) {
+        item.dataset.step = String(step.id);
+        item.setAttribute("aria-current", "step");
+        item.append(e("small", "", t("marked")));
+      }
       list.append(item);
     }
     region.append(list);
   }
   return region;
+}
+
+function positionBox(box, [left, top, right, bottom]) {
+  box.style.left = left * 100 + "%";
+  box.style.top = top * 100 + "%";
+  box.style.width = (right - left) * 100 + "%";
+  box.style.height = (bottom - top) * 100 + "%";
+}
+
+function selectBox(surface, caption, line, save) {
+  if (surface.classList.contains("select-box")) return;
+  surface.classList.add("select-box");
+  const hint = t("drawBox").replace("{line}", line);
+  caption.textContent = hint;
+  const box = e("div", "mistake-box selection");
+  box.hidden = true;
+  surface.append(box);
+  let start, selection;
+  function point(event) {
+    const bounds = surface.getBoundingClientRect();
+    const clamp = (value) => Math.min(1, Math.max(0, value));
+    return [
+      clamp((event.clientX - bounds.left) / bounds.width),
+      clamp((event.clientY - bounds.top) / bounds.height),
+    ];
+  }
+  surface.onpointerdown = (event) => {
+    if (event.button !== 0 || start) return;
+    start = point(event);
+    selection = null;
+    surface.setPointerCapture(event.pointerId);
+  };
+  surface.onpointermove = (event) => {
+    if (!start || !surface.hasPointerCapture(event.pointerId)) return;
+    const [x, y] = point(event);
+    selection = [
+      Math.min(x, start[0]),
+      Math.min(y, start[1]),
+      Math.max(x, start[0]),
+      Math.max(y, start[1]),
+    ];
+    box.hidden = false;
+    positionBox(box, selection);
+  };
+  surface.onpointercancel = () => {
+    start = null;
+    box.hidden = true;
+  };
+  surface.onpointerup = () => {
+    start = null;
+    if (
+      !selection ||
+      selection[2] - selection[0] < 0.01 ||
+      selection[3] - selection[1] < 0.01
+    ) {
+      box.hidden = true;
+      return;
+    }
+    save(selection);
+  };
 }

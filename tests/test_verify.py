@@ -46,3 +46,8 @@ def test_sets():
     assert step_equivalent("(x^2-1)/(x-1)=2", "x+1=2") is False
     assert answers_match("x=3 or x=1/2", [".5", "3"])
     assert not answers_match("3", [".5", "3"])
+
+
+def test_quadratic_formula_branches_match_followthrough_roots():
+    assert step_equivalent("x = (-7 +- 5)/4", "x = -1/2 or -3") is True
+    assert step_equivalent("x = (+7 ± 5)/4", "x = -1/2 or -3") is False

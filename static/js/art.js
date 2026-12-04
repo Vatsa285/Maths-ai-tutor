@@ -6,8 +6,7 @@ export async function drawNotebook(canvas) {
   canvas.height = 440;
   g.scale(2, 2);
   const ink = "#243d46",
-    red = "#b95139",
-    sage = "#407968";
+    red = "#bb3427";
   function line(points, color, width = 1) {
     g.beginPath();
     g.moveTo(...points[0]);
@@ -64,20 +63,9 @@ export async function drawNotebook(canvas) {
   words("Solve for x", 48, 31, 18, ink);
   words("3x + 8 = 20", 50, 66, 23, ink);
   words("3x = 20 + 8", 50, 99, 23, ink);
-  line(
-    [
-      [203, 58],
-      [208, 64],
-      [220, 48],
-    ],
-    sage,
-    2.4,
-  );
   g.strokeStyle = red;
   g.lineWidth = 2.3;
-  g.beginPath();
-  g.ellipse(119, 92, 79, 17, -0.019, 0, Math.PI * 2);
-  g.stroke();
+  g.strokeRect(44, 76, 150, 31);
   g.beginPath();
   g.moveTo(187, 100);
   g.bezierCurveTo(211, 105, 214, 118, 203, 131);

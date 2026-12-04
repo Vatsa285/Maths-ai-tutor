@@ -38,6 +38,17 @@
     "final_answer_correct": false,
     "prerequisite_concept": "A Hindi notebook"
   },
+  "second_twin": {
+    "problem": "हल करो: 5x + 7 = 52",
+    "answers": [
+      "9"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "5x+7",
+      "rhs": "52"
+    }
+  },
   "twin": {
     "problem": "हल करो: 6x + 4 = 40",
     "answers": [

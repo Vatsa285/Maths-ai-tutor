@@ -1,12 +1,12 @@
-# Kalam · Maths Studio
+# AnkhaBodha · Maths Studio
 
-A Class 10 maths tutor that reads a learner’s notebook, circles the first line worth revisiting, and lets the learner make the correction.
+A Class 10 maths tutor that reads a learner’s notebook and places a red box around the first wrong line. As the learner corrects their work, the box moves to the next independent mistake.
 
 **Demo video** · Awaiting the author’s recording. Use an unlisted YouTube link or a Drive link that plays in a private window. <!-- VIDEO_LINK -->
 
-![The Kalam notebook workspace](docs/screenshots/workspace.png)
+![The AnkhaBodha notebook workspace](docs/screenshots/workspace.png)
 
-![The tutor circling a learner's sign change on the original page](docs/screenshots/notebook.png)
+![A red box around the learner's sign error on the original page](docs/screenshots/notebook.png)
 
 [Open the 360px Hinglish tutoring screenshot](docs/screenshots/mobile.png)
 
@@ -14,13 +14,13 @@ A Class 10 maths tutor that reads a learner’s notebook, circles the first line
 
 - Accepts one to three photos, a camera capture, or a typed question and attempt.
 - Lets the learner inspect uncertain handwriting, edit the question and change individual lines before marking.
-- Marks sound work, the first questionable inference and later lines that follow from it.
+- Shows one red box on the photo. Rechecks the remaining lines after each demonstrated correction.
 - Adapts help in English, Hindi or Hinglish, from a self-check to an explicitly gated full solution.
-- Checks the revised result and offers an independently verified twin question.
+- Checks the revised result, then gives two independently verified twin problems. The chat stays open for questions after both answers are correct.
 
 ## Approach
 
-A learner can get the wrong answer while using a sound method for most of a page. A learner can also reach the right answer by making two mistakes that cancel out. Kalam therefore takes the question **and** the attempted method. The important unit is one transition between two lines. Everything the learner did correctly before that point gives the tutor somewhere to begin.
+A learner can get the wrong answer while using a sound method for most of a page. A learner can also reach the right answer by making two mistakes that cancel out. AnkhaBodha therefore takes the question **and** the attempted method. The important unit is one transition between two lines. Everything the learner did correctly before that point gives the tutor somewhere to begin.
 
 The reader receives the same upright, compressed image the browser displays. It transcribes the writing literally, including crossed-out lines and missing terms. A learner can correct a misread digit, add a skipped line or choose a question part. This pause matters because even a confident vision model can quietly repair a sign. In parallel, two independent requests solve the question from scratch. Neither solver receives the learner’s attempt. Editing the question invalidates that background result.
 
@@ -40,7 +40,7 @@ flowchart LR
   P --> G[Wording and leak guard]
   G --> R[Public notebook and chat]
   R --> P
-  P --> T[Redo and verified twin]
+  P --> T[Redo and solve two verified twins]
 ```
 
 ## Run locally
@@ -70,13 +70,13 @@ python -m pip install -r requirements.txt
 LLM_MODE=replay python -m uvicorn app.main:app --port 8000
 ```
 
-Open [Kalam on localhost](http://127.0.0.1:8000). Choose **Quadratic formula** for the quick path or **Algebraic identities** for the longer conversation. Without a local environment file the server defaults to replay. The supplied sample readings and diagnoses are hand-authored synthetic fixtures. The interface exercises real validation, policy, maths checks and redaction. Requests outside the available replay data receive a cache-miss message.
+Open [AnkhaBodha on localhost](http://127.0.0.1:8000). Choose **Quadratic formula** for the quick path or **Algebraic identities** for the longer conversation. Without a local environment file the server defaults to replay. The supplied sample readings and diagnoses are hand-authored synthetic fixtures. The interface exercises real validation, policy, maths checks and redaction. Requests outside the available replay data receive a cache-miss message.
 
 **Live photos and typed questions.** Copy `.env.example` to `.env` using `Copy-Item .env.example .env` or `cp .env.example .env`. Put your provider key in the ignored `.env` on the server. Set `LLM_MODE=live` and restart. To switch back, set `LLM_MODE=replay` and restart. Sample buttons always open replay sessions. Test an original photo or typed attempt to exercise the live provider. A bad key or inaccessible model is detected on the first provider call.
 
 | Provider | Server configuration | Official reference |
 |---|---|---|
-| Gemini (default) | Set GEMINI_API_KEY. The example environment contains the three role IDs. | [Get a key](https://aistudio.google.com/apikey) · [Model capabilities](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) · [Structured output](https://ai.google.dev/gemini-api/docs/structured-output) |
+| Gemini (default) | Set GEMINI_API_KEY. The example uses `gemini-3.5-flash-lite` for all three roles. | [Get a key](https://aistudio.google.com/apikey) · [Model capabilities](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite) · [Structured output](https://ai.google.dev/gemini-api/docs/structured-output) |
 | Anthropic | Set LLM_PROVIDER to anthropic, set ANTHROPIC_API_KEY and assign a supported model such as `claude-sonnet-4-6` to all three roles. | [Console](https://platform.claude.com/) · [Structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) |
 | OpenAI | Set LLM_PROVIDER to openai, set OPENAI_API_KEY and assign `gpt-4.1-mini` to all three roles. | [API keys](https://platform.openai.com/api-keys) · [Model](https://developers.openai.com/api/docs/models/gpt-4.1-mini) · [Structured output](https://developers.openai.com/api/docs/guides/structured-outputs) |
 
@@ -109,7 +109,7 @@ The final command also scans the Git history. The equivalent Make targets are `m
 | Learners who passed their twin | 2/2 | Unmeasured |
 | Detected tutor-answer leaks in those journeys | 0 | Unmeasured |
 
-Quick used level 0. Confused used levels 2, 3, 4 and 5. These counts describe deterministic application tests. To measure live performance on the synthetic pages, configure a fresh key, start in live mode and run `python -m eval.run --live`. The runner writes a separate live report. The live smoke test sends a generated arithmetic image. [Measured stage timings and per-fixture results](eval/report.md) · [Verification log](docs/TEST_REPORT.md)
+Quick used level 0. Confused used levels 2, 3, 4 and 5. These counts describe deterministic application tests. To measure live performance on the synthetic pages, configure a fresh key, start in live mode and run `python -m eval.run --live`. The runner writes a separate live report. The live smoke test sends the bundled synthetic quadratic page through the notebook reader and checks for a transcribed question and steps. [Measured stage timings and per-fixture results](eval/report.md) · [Verification log](docs/TEST_REPORT.md)
 
 ## Author’s demo recording
 

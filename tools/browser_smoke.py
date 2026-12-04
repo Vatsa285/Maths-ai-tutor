@@ -11,6 +11,32 @@ from app.config import ROOT, settings
 from app.main import app
 
 
+def read_retry_journey(browser, url):
+    page = browser.new_page()
+    failed_reads = []
+
+    def busy(route):
+        failed_reads.append(route.request.url)
+        route.fulfill(
+            content_type="text/event-stream",
+            body='event: stage\ndata: "read"\n\nevent: error\ndata: '
+            '{"code":"provider_busy","message":"The provider is temporarily busy."}\n\n',
+        )
+
+    page.route("**/api/sessions/*/read", busy, times=2)
+    page.goto(url)
+    page.get_by_role("button", name="Quadratic formula", exact=False).click()
+    for _ in range(2):
+        expect(page.get_by_role("alert").filter(has_text="temporarily busy")).to_be_visible()
+        expect(page.locator(".spinner")).to_have_count(0)
+        page.get_by_role("button", name="Retry reading").click()
+    expect(page.get_by_role("button", name="Looks right")).to_be_visible()
+    assert len(failed_reads) == 2 and failed_reads[0] == failed_reads[1]
+    session_id = page.evaluate("sessionStorage.getItem('kalam-session')")
+    assert failed_reads[0] == f"{url}/api/sessions/{session_id}/read"
+    page.close()
+
+
 def keyboard_journey(browser, url):
     page = browser.new_page(viewport={"width": 360, "height": 800})
     devtools = page.context.new_cdp_session(page)
@@ -39,10 +65,10 @@ def keyboard_journey(browser, url):
     page.keyboard.press("Enter")
     tab_to(page.get_by_role("button", name="Looks right"))
     page.keyboard.press("Enter")
-    for text in ["+7", "3 and 1/2", "2 and 7"]:
-        if text == "2 and 7":
-            tab_to(page.get_by_role("button", name="Try a twin problem"))
-            page.keyboard.press("Enter")
+    for text in ["+7", "3 and 1/2", "2 and 7", "3 and 8"]:
+        if text in ("2 and 7", "3 and 8"):
+            round_label = "Twin problem 1 of 2" if text == "2 and 7" else "Twin problem 2 of 2"
+            expect(page.locator(".twinbox b")).to_have_text(round_label)
         tab_to(page.locator("#reply"))
         page.keyboard.insert_text(text)
         page.keyboard.press("Control+Enter")
@@ -84,13 +110,13 @@ def run():
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=browser_path, headless=True)
-            for width, sample, replies, answer in [
-                (1280, "Quadratic formula", ["+7", "3 and 1/2"], "2 and 7"),
+            for width, sample, replies, answers in [
+                (1280, "Quadratic formula", ["+7", "3 and 1/2"], ["2 and 7", "3 and 8"]),
                 (
                     360,
                     "Algebraic identities",
                     ["I'm stuck", "samajh nahi aaya", "just tell me", "middle term", "x^2 + 4x + 4", "2"],
-                    "4",
+                    ["4", "3"],
                 ),
             ]:
                 page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme="light")
@@ -109,9 +135,14 @@ def run():
                     page.screenshot(path=str(output / "workspace.png"), full_page=True)
                 page.get_by_role("button", name=sample, exact=False).click()
                 page.get_by_role("button", name="Looks right").wait_for()
+                expect(page.locator(".mistake-box")).to_have_count(0)
                 page.reload()
                 page.get_by_role("button", name="Looks right").click()
                 expect(page.locator("#reply")).to_be_visible(timeout=25000)
+                expect(page.locator(".mistake-box")).to_have_count(1)
+                expect(page.locator(".mistake-box")).to_have_attribute(
+                    "data-step", "3" if width == 1280 else "2"
+                )
                 if width == 1280:
                     page.screenshot(path=str(output / "notebook.png"), full_page=True)
                 for text in replies:
@@ -121,10 +152,13 @@ def run():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     if width == 360 and text == "samajh nahi aaya":
                         page.screenshot(path=str(output / "mobile.png"), full_page=True)
-                page.get_by_role("button", name="Try a twin problem").click()
-                page.locator("#reply").fill(answer)
-                page.get_by_role("button", name="Send", exact=True).click()
+                for round_number, answer in enumerate(answers, 1):
+                    expect(page.locator(".twinbox b")).to_have_text(f"Twin problem {round_number} of 2")
+                    expect(page.locator(".finish")).to_have_count(0)
+                    page.locator("#reply").fill(answer)
+                    page.get_by_role("button", name="Send", exact=True).click()
                 expect(page.get_by_text("You carried the idea across.")).to_be_visible()
+                expect(page.locator(".mistake-box")).to_have_count(0)
                 page.reload()
                 expect(page.get_by_text("You carried the idea across.")).to_be_visible()
                 assert not errors, errors
@@ -132,6 +166,7 @@ def run():
                     f"{width}px: {sample}, reload, twin passed; zero horizontal overflow or console errors"
                 )
                 page.close()
+            read_retry_journey(browser, url)
             keyboard_journey(browser, url)
             browser.close()
     finally:

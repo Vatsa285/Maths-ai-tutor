@@ -35,6 +35,16 @@
     "final_answer_correct": false,
     "prerequisite_concept": "Arithmetic progressions"
   },
+  "second_twin": {
+    "problem": "Find the sum of the first eight terms of 4, 7, 10, …",
+    "answers": [
+      "116"
+    ],
+    "check": {
+      "kind": "value",
+      "expr": "8*(2*4+7*3)/2"
+    }
+  },
   "twin": {
     "problem": "Find the sum of the first six terms of 2, 5, 8, …",
     "answers": [

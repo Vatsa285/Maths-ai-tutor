@@ -13,9 +13,9 @@ const rows = {
   hero: ["Let’s look at", "चलो देखें", "Chalo dekhein"],
   working: ["your working.", "तुम्हारा हल।", "tumhara hal."],
   intro: [
-    "Bring your question and the steps you tried. Kalam reads your notebook, spots where things changed, and helps you find your own fix.",
-    "सवाल और अपने कदम दिखाओ। कलम तुम्हारी कॉपी पढ़कर उस लाइन पर मदद करेगा जहाँ सोच बदली।",
-    "Sawaal aur apne steps dikhao. Kalam tumhari notebook padhega aur us line par madad karega jahan soch badli.",
+    "Bring your question and the steps you tried. AnkhaBodha reads your notebook, spots where things changed, and helps you find your own fix.",
+    "सवाल और अपने कदम दिखाओ। AnkhaBodha तुम्हारी कॉपी पढ़कर उस लाइन पर मदद करेगा जहाँ सोच बदली।",
+    "Sawaal aur apne steps dikhao. AnkhaBodha tumhari notebook padhega aur us line par madad karega jahan soch badli.",
   ],
   start: ["Start a notebook", "कॉपी शुरू करो", "Notebook shuru karo"],
   startSub: [
@@ -55,6 +55,22 @@ const rows = {
     "Tumhare steps · ek line mein ek",
   ],
   read: ["Read my notebook", "मेरी कॉपी पढ़ो", "Meri notebook padho"],
+  readFailed: [
+    "Your notebook is still here",
+    "तुम्हारी कॉपी यहीं है",
+    "Tumhari notebook yahin hai",
+  ],
+  retryRead: ["Retry reading", "फिर से पढ़ो", "Phir se padho"],
+  readTimeout: [
+    "Reading timed out. Please retry.",
+    "पढ़ने में समय लग गया। फिर कोशिश करो।",
+    "Reading ka samay khatam hua. Phir try karo.",
+  ],
+  uploadTimeout: [
+    "The upload timed out. Try sending the photo again.",
+    "फ़ोटो भेजने में समय लग गया। उसे फिर भेजो।",
+    "Photo upload ka samay khatam hua. Phir bhejo.",
+  ],
   reading: [
     "Reading your notebook…",
     "कॉपी पढ़ रहा हूँ…",
@@ -96,10 +112,40 @@ const rows = {
   yourLine: ["Show my line", "मेरी लाइन दिखाओ", "Meri line dikhao"],
   send: ["Send", "भेजो", "Bhejo"],
   reply: ["Write your next step…", "अगला कदम लिखो…", "Agla step likho…"],
+  askDoubt: [
+    "Ask about any step…",
+    "किसी भी कदम के बारे में पूछो…",
+    "Kisi bhi step ke baare mein poochho…",
+  ],
+  locateLine: [
+    "Locate this line on the photo",
+    "यह लाइन फ़ोटो में दिखाओ",
+    "Yeh line photo mein dikhao",
+  ],
+  drawBox: [
+    "Drag a box around line {line}.",
+    "लाइन {line} के चारों ओर बॉक्स बनाओ।",
+    "Line {line} ke aas-paas box banao.",
+  ],
+  missingBox: [
+    "I found line {line} in your working. If you can see it on the photo, you can mark its position.",
+    "तुम्हारे हल में लाइन {line} मिली। अगर यह फ़ोटो में दिखती है, तो उसकी जगह दिखा सकते हो।",
+    "Tumhare working mein line {line} mili. Agar photo mein dikh rahi hai, toh uski jagah dikha sakte ho.",
+  ],
   done: ["Notebook summary", "कॉपी का सार", "Notebook ka saar"],
   new: ["New notebook", "नई कॉपी", "Nayi notebook"],
   twin: ["Try a twin problem", "जुड़वाँ सवाल आज़माओ", "Twin problem try karo"],
   twinTitle: ["A fresh problem", "एक नया सवाल", "Ek naya sawaal"],
+  twinNumber: [
+    "Twin problem {number} of 2",
+    "अभ्यास सवाल {number} / 2",
+    "Twin problem {number} / 2",
+  ],
+  preparingTwin: [
+    "Preparing your next twin problem…",
+    "अगला अभ्यास सवाल तैयार कर रहा हूँ…",
+    "Agla twin problem bana raha hoon…",
+  ],
   mastered: [
     "You carried the idea across.",
     "तुमने नए सवाल पर भी हल निकाला।",
@@ -224,9 +270,19 @@ const errorGroups = [
     "Sawaal aur steps check karke phir bhejo.",
   ],
   [
-    ["not_ready", "provider_config"],
+    ["not_ready", "provider_config", "provider_access", "provider_model"],
     "लाइव मोड के लिए सर्वर की कुंजी और मॉडल जाँचो। अभी नमूना कॉपी चुन सकते हो।",
     "Live mode ke liye server key aur model check karo. Abhi sample notebook chun sakte ho.",
+  ],
+  [
+    ["provider_quota"],
+    "मॉडल की उपयोग सीमा पूरी हो गई है। प्रोजेक्ट का कोटा जाँचो या सीमा रीसेट होने पर फिर कोशिश करो।",
+    "Model ki usage limit poori ho gayi hai. Project ka quota check karo ya limit reset hone par phir try karo.",
+  ],
+  [
+    ["provider_timeout"],
+    "मॉडल से समय पर जवाब नहीं मिला। फिर कोशिश करो।",
+    "Model ne samay par jawab nahi diya. Phir try karo.",
   ],
   [
     ["rate", "provider_busy", "capacity", "provider_output", "retry"],
@@ -234,7 +290,7 @@ const errorGroups = [
     "Tumhari notebook yahin hai. Thodi der mein phir try karo.",
   ],
   [
-    ["phase", "twin_cap", "twin_unverified", "budget"],
+    ["phase", "twin_unverified"],
     "मौजूदा कदम पर लौटो या नई कॉपी शुरू करो।",
     "Current step par lauto ya nayi notebook shuru karo.",
   ],

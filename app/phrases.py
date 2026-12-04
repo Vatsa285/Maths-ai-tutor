@@ -41,20 +41,55 @@ ROWS = {
         "तुमने घिरी हुई लाइन ठीक कर ली। बाकी लाइनें फिर करने पर क्या मिला?",
         "Marked step theek ho gaya. Baaki lines phir karne par kya mila?",
     ),
+    "next_mistake": (
+        "Your correction on line {fixed} works. Look at line {next}. What operation would take you there from the corrected work?",
+        "लाइन {fixed} का सुधार सही है। अब लाइन {next} देखो। सुधारे गए हल से यहाँ पहुँचने के लिए कौन सी क्रिया करोगे?",
+        "Line {fixed} ka correction sahi hai. Ab line {next} dekho. Corrected working se yahan aane ke liye kaunsa operation karoge?",
+    ),
     "complete": (
-        "Your revised result checks out. Ready to try the same idea with new numbers?",
-        "तुम्हारा नया नतीजा सही बैठता है। नए अंकों से यही तरीका आज़माओगे?",
-        "Tumhara naya result match karta hai. Naye numbers ke saath try karoge?",
+        "Your notebook correction checks out. Now try the same idea on two twin problems.",
+        "तुम्हारा सुधार सही है। अब यही तरीका दो अभ्यास सवालों में आज़माओ।",
+        "Tumhara notebook correction sahi hai. Ab yahi idea do twin problems mein try karo.",
     ),
     "correct": (
-        "Your written steps hold together. Can you explain why your key move works?",
-        "तुम्हारी लिखी हुई लाइनें सही हैं। अपना मुख्य कदम समझाओगे?",
-        "Tumhari likhi lines sahi hain. Apna main step samjhaoge?",
+        "Your written steps check out. Now try the same idea on two twin problems.",
+        "तुम्हारे लिखे कदम सही हैं। अब यही तरीका दो अभ्यास सवालों में आज़माओ।",
+        "Tumhare likhe steps sahi hain. Ab yahi idea do twin problems mein try karo.",
+    ),
+    "reveal_retry": (
+        "Show me your corrected answer when you’re ready for the twin problems.",
+        "अभ्यास सवालों के लिए तैयार हो जाओ, तो अपना सुधारा हुआ जवाब लिखो।",
+        "Twin problems ke liye ready ho toh apna corrected answer likho.",
+    ),
+    "doubt": (
+        "Tell me which step you’d like to go over, and we can look at it together.",
+        "जिस कदम के बारे में संदेह है, उसे लिखो। हम उसे साथ में देख सकते हैं।",
+        "Jis step mein doubt hai, use likho. Hum use saath mein dekh sakte hain.",
+    ),
+    "balance_rule": (
+        "In an equation, doing the same reversible operation on both sides preserves equality and keeps the same solutions. Adding or subtracting the same amount works. For multiplication or division, use the same nonzero number.",
+        "समीकरण के दोनों पक्षों पर एक जैसी उलटी जा सकने वाली क्रिया करने से बराबरी और हल वही रहते हैं। दोनों तरफ़ एक ही संख्या जोड़ो या घटाओ। गुणा या भाग के लिए एक ही गैर-शून्य संख्या लो।",
+        "Equation ki dono sides par same reversible operation karne se equality aur solutions same rehte hain. Dono sides par same amount add ya subtract karo. Multiply ya divide ke liye same nonzero number lo.",
+    ),
+    "doubt_unavailable": (
+        "The live explanation is temporarily unavailable. You can retry your question here.",
+        "लाइव समझाइश अभी उपलब्ध नहीं है। अपना सवाल यहीं फिर भेज सकते हो।",
+        "Live explanation abhi unavailable hai. Apna sawaal yahin phir bhej sakte ho.",
     ),
     "incomplete": (
         "Pick up from your last sound line. What would you write next?",
         "अपनी आखिरी सही लाइन से आगे बढ़ो। अब क्या लिखोगे?",
         "Apni aakhri sahi line se aage badho. Ab kya likhoge?",
+    ),
+    "continue_work": (
+        "Use the line you just added. Which operation takes it one step closer to what the question asks for?",
+        "अभी जो लाइन जोड़ी है उसे देखो। कौन सी क्रिया तुम्हें सवाल के लक्ष्य तक ले जाएगी?",
+        "Abhi jo line jodi hai use dekho. Kaunsa operation tumhe sawaal ke goal ke kareeb le jayega?",
+    ),
+    "clarify_reply": (
+        "Let’s check the move you described on its own. What expression did you have immediately before it?",
+        "तुमने जो क्रिया बताई उसे अलग से जाँचें। उसके ठीक पहले क्या लिखा था?",
+        "Tumne jo operation bataya use alag se dekhein. Uske bilkul pehle kya likha tha?",
     ),
     "start": (
         "Read the question once. What would you write as your first step?",
@@ -121,15 +156,20 @@ ROWS = {
         "दोनों तरफ मूल सवाल से मिलाओ। जो भी मान सही हों, सब लिखोगे?",
         "Dono sides original sawaal se milao. Saari valid values likhoge?",
     ),
-    "mastered": (
-        "You used the idea on a new problem independently. Which check will you remember next time?",
-        "तुमने नए सवाल पर खुद तरीका लगाया। अगली बार कौन सी जाँच याद रखोगे?",
-        "Naye sawaal par tumne khud idea lagaya. Agli baar kaunsa check yaad rakhoge?",
+    "twin_correct": (
+        "Your first twin answer is correct. Here comes the second problem.",
+        "पहले अभ्यास सवाल का जवाब सही है। अब दूसरा सवाल देखो।",
+        "Pehle twin ka answer sahi hai. Ab doosra problem dekho.",
     ),
-    "break": (
-        "You’ve spent time working through this. Shall we pause here and return with fresh eyes?",
-        "तुमने इस पर वक्त लगाया है। थोड़ा आराम करके फिर लौटें?",
-        "Tumne is par waqt diya hai. Thoda break lekar phir lautein?",
+    "equation_twin": (
+        "Solve for {var}. ${equation}$",
+        "{var} का मान निकालो। ${equation}$",
+        "{var} ki value nikalo. ${equation}$",
+    ),
+    "mastered": (
+        "You solved both twin problems correctly. I think you’ve understood the method. If you have any doubts, feel free to ask.",
+        "तुमने दोनों अभ्यास सवाल सही हल किए। लगता है तुम्हें तरीका समझ आ गया है। अगर कोई संदेह है, तो पूछ सकते हो।",
+        "Tumne dono twin problems sahi solve kiye. Lagta hai tareeka samajh aa gaya hai. Koi doubt ho toh pooch lo.",
     ),
     "clarify": (
         "Tell me how you intended that line to work. Which term did you change?",

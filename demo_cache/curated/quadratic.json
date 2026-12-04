@@ -56,6 +56,18 @@
     "final_answer_correct": false,
     "prerequisite_concept": "Quadratic formula"
   },
+  "second_twin": {
+    "problem": "Solve x² − 11x + 24 = 0.",
+    "answers": [
+      "3",
+      "8"
+    ],
+    "check": {
+      "kind": "equation",
+      "lhs": "x^2-11x+24",
+      "rhs": "0"
+    }
+  },
   "twin": {
     "problem": "Solve x² − 9x + 14 = 0.",
     "answers": [

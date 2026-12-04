@@ -4,16 +4,16 @@ Target 4:30. Stop by 5:00. Use two original handwritten sheets for the author’
 
 ## 0:00–0:30 · The question a learner actually has
 
-Open the workspace in a narrow browser window. Say, “When a line of my maths goes wrong, a perfect final solution still leaves me wondering which decision I need to change.” Introduce Kalam and point to the photo input and the sample shelf.
+Open the workspace in a narrow browser window. Say, “When a line of my maths goes wrong, a perfect final solution still leaves me wondering which decision I need to change.” Introduce AnkhaBodha and point to the photo input and the sample shelf.
 
 ## 0:30–1:45 · Student one spots the sign
 
 Handwrite **Solve 2x² − 7x + 3 = 0 by the quadratic formula**. Show the coefficient line, the discriminant and the mistaken third line `x = (−7 ± 5)/4`. Finish with the two wrong negative values in your own handwriting.
 
 1. Upload the photo in live mode, or select the previously recorded original notebook. Show the minus sign still present on the review screen.
-2. Confirm the reading. Point to the green ticks and the circle on the third line. Let the audience read the opening question.
+2. Confirm the reading. Point to the red box on the third line and let the audience read the opening question.
 3. Type `+7` as the learner’s repair and redo the remaining roots as `3 and 1/2`. Explain that the learner supplied the changed sign.
-4. Open the verified twin and let the learner solve it. For the synthetic quick fixture, the new equation is x² − 9x + 14 = 0. The recorded live twin can differ. Show the resulting summary and the help meter.
+4. Solve both verified twins. The synthetic quick fixture presents x² − 9x + 14 = 0 and then x² − 11x + 24 = 0. Show the summary after both correct answers.
 
 ## 1:45–3:45 · Student two needs a different explanation
 

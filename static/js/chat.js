@@ -4,11 +4,16 @@ import { marks } from "./overlay.js";
 import { t, language } from "./i18n.js";
 export function renderChat(root, s, actions) {
   const done = s.phase === "done",
+    practice = s.phase === "practice",
     twin = s.phase === "twin";
   const head = e("div", "inner-heading");
   head.append(
     e("p", "eyebrow", t("workspace")),
-    e("h1", "", done ? t("done") : twin ? t("twinTitle") : t("tutor")),
+    e(
+      "h1",
+      "",
+      done ? t("done") : practice || twin ? t("twinTitle") : t("tutor"),
+    ),
   );
   root.append(head);
   const grid = e("div", "session-grid"),
@@ -18,8 +23,10 @@ export function renderChat(root, s, actions) {
   root.append(grid);
   notebook.append(section(t("photo"), s.read.question_text));
   const details = e("details", "notebook-details");
-  details.open = window.innerWidth >= 700;
-  details.append(e("summary", "", t("reviewLines")), marks(s));
+  details.open =
+    window.innerWidth >= 700 ||
+    (s.phase === "tutor" && !!s.diagnosis?.first_error_step);
+  details.append(e("summary", "", t("reviewLines")), marks(s, actions.mark));
   notebook.append(details);
   const top = e("div", "chat-title");
   top.append(
@@ -46,7 +53,7 @@ export function renderChat(root, s, actions) {
         "b",
         "speaker",
         m.role === "tutor"
-          ? "Kalam"
+          ? "AnkhaBodha"
           : { en: "You", hi: "तुम", hinglish: "Tum" }[language],
       ),
     );
@@ -58,18 +65,7 @@ export function renderChat(root, s, actions) {
   chat.append(thread);
   if (done) {
     const box = e("div", "finish");
-    box.append(
-      icon("check"),
-      e(
-        "h3",
-        "",
-        s.mastered
-          ? t("mastered")
-          : s.diagnosis.verdict === "correct"
-            ? t("nice")
-            : t("fixed"),
-      ),
-    );
+    box.append(icon("check"), e("h3", "", t("mastered")));
     if (s.diagnosis.sound_steps.length)
       box.append(
         e(
@@ -84,19 +80,27 @@ export function renderChat(root, s, actions) {
         e("p", "muted", t("marked") + " · " + s.diagnosis.first_error_step),
       );
     const buttons = e("div", "actions");
-    if (!s.mastered && ["correct", "complete", "reveal"].includes(s.action))
-      buttons.append(button(t("twin"), actions.twin, "primary", "stack"));
     buttons.append(button(t("new"), actions.reset));
     box.append(buttons);
     chat.append(box);
-    return;
   }
+  if (practice)
+    chat.append(button(t("twin"), actions.twin, "secondary", "stack"));
   if (twin) {
-    const twinbox = e("div", "twinbox");
-    twinbox.append(e("b", "", t("twinTitle")), e("p", "", s.twin));
+    const twinbox = e("div", "twinbox"),
+      problem = e("p");
+    math(problem, s.twin);
+    twinbox.append(
+      e("b", "", t("twinNumber").replace("{number}", s.twins_solved + 1)),
+      problem,
+    );
     chat.append(twinbox);
   }
-  const [form, input] = field(t("reply"), "", 2);
+  const [form, input] = field(
+    t(done || practice ? "askDoubt" : "reply"),
+    "",
+    2,
+  );
   input.id = "reply";
   chat.append(form);
   const row = e("div", "actions");
@@ -112,26 +116,32 @@ export function renderChat(root, s, actions) {
       if (text) input.value = text;
     }
   };
-  row.append(
-    file,
-    button(t("attach"), () => file.click(), "textbtn", "camera"),
-  );
+  if (!done && !practice)
+    row.append(
+      file,
+      button(t("attach"), () => file.click(), "textbtn", "camera"),
+    );
   chat.append(row);
   input.onkeydown = (ev) => {
     if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) send();
   };
-  if (!twin) {
+  if (!twin && !done && !practice) {
     const chips = e("div", "chips");
     chips.append(
       button(t("stuck"), () => actions.send(t("stuck"), "reply"), "chip"),
       button(t("hint"), () => actions.send("", "hint"), "chip"),
       button(t("simple"), () => actions.send(t("simple"), "reply"), "chip"),
+    );
+    chips.append(
       button("हिन्दी", () => actions.lang("hi"), "chip"),
       button(
         t("yourLine"),
         () => {
           details.open = true;
-          details.scrollIntoView({ block: "center" });
+          const target = details.querySelector(
+            ".mistake-box, .line-list .marked",
+          );
+          (target || details).scrollIntoView({ block: "center" });
         },
         "chip",
       ),
