@@ -2,7 +2,8 @@
 
 A Class 10 maths tutor that reads a learner’s notebook and places a red box around the first wrong line. As the learner corrects their work, the box moves to the next independent mistake.
 
-**Demo video** · Awaiting the author’s recording. Use an unlisted YouTube link or a Drive link that plays in a private window. <!-- VIDEO_LINK -->
+**Demo video** 
+https://drive.google.com/drive/folders/1vHMbI7IM793WIb7DL6OSjtSdKcGRlJSu?usp=sharing
 
 ![The AnkhaBodha notebook workspace](docs/screenshots/workspace.png)
 
